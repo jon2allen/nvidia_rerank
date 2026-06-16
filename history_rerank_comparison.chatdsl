@@ -1,0 +1,326 @@
+# History Document Rerank Comparison Script
+# Compares cohere_1 vs nvidia_rerank_1 on 20 history documents
+# Uses mistral_1 as judge to evaluate scoring quality
+# All documents are stored in variables - no file I/O for source data
+
+# =============================================================================
+# SECTION 1: CONFIGURATION
+# =============================================================================
+
+set rerank_model_a = "cohere_reranker"
+set rerank_model_b = "nvidia_reranker"
+set judge_model = "mistral_1"
+set output_dir = "history_rerank_comparison"
+set cohere_results = "${output_dir}/cohere_rerank_results.txt"
+set nvidia_results = "${output_dir}/nvidia_rerank_results.txt"
+set judge_report = "${output_dir}/judge_evaluation.txt"
+set final_verdict = "${output_dir}/final_verdict.txt"
+
+# =============================================================================
+# SECTION 2: HISTORY DOCUMENT CORPUS (20 x 5-sentence documents)
+# =============================================================================
+
+set history_corpus = "
+Document 1 - The Fall of Rome (476 AD):
+The Western Roman Empire officially fell in 476 AD when the Germanic chieftain Odoacer deposed Emperor Romulus Augustulus. For centuries, Rome had been weakened by political corruption, economic instability, and relentless barbarian incursions along its vast frontier. The once-mighty legions could no longer defend the sprawling borders that stretched from Britain to Mesopotamia. Internal divisions between rival claimants to the throne further hastened the collapse of central authority. The fall of Rome is widely regarded as the transition point from classical antiquity to the medieval period in European history.
+
+Document 2 - The Magna Carta (1215):
+King John of England sealed the Magna Carta at Runnymede on June 15, 1215, under pressure from rebellious barons who demanded limits on royal power. The charter established the principle that no one, including the king, was above the law and guaranteed rights such as trial by jury. Although Pope Innocent III annulled the document within weeks, it was reissued multiple times in subsequent decades. The Magna Carta profoundly influenced the development of constitutional law in England and later inspired the framers of the United States Constitution. It remains one of the most celebrated documents in the history of democratic governance.
+
+Document 3 - The Black Death (1347-1351):
+The Black Death arrived in Europe in 1347 aboard Genoese trading ships docked at the Sicilian port of Messina, carrying rats infested with plague-bearing fleas. Over the next four years, the bubonic plague killed an estimated 25 to 50 million Europeans, roughly one-third of the continent's population. Entire villages were wiped out, labor shortages upended the feudal system, and wages for surviving workers rose dramatically. The pandemic triggered widespread religious hysteria, persecution of minorities, and a profound crisis of faith in the Catholic Church. The demographic and economic consequences of the Black Death reshaped European society for generations.
+
+Document 4 - The Renaissance (14th-17th Century):
+The Renaissance began in the Italian city-states of Florence, Venice, and Rome during the 14th century, fueled by a rediscovery of classical Greek and Roman texts. Artists like Leonardo da Vinci, Michelangelo, and Raphael produced masterworks that transformed European art with techniques such as linear perspective and chiaroscuro. The movement also sparked advances in science, philosophy, and literature as thinkers like Machiavelli and Erasmus challenged medieval orthodoxies. Wealthy patrons including the Medici family bankrolled artistic and intellectual endeavors that spread across Europe over three centuries. The Renaissance fundamentally shifted Western culture from a theocentric to a more humanistic worldview.
+
+Document 5 - The Protestant Reformation (1517):
+Martin Luther nailed his Ninety-Five Theses to the door of All Saints' Church in Wittenberg on October 31, 1517, challenging the Catholic Church's sale of indulgences. His arguments, amplified by the newly invented printing press, spread rapidly across the Holy Roman Empire and ignited a religious revolution. Other reformers like John Calvin and Huldrych Zwingli established rival Protestant churches that rejected papal authority. The Reformation triggered decades of religious wars including the devastating Thirty Years' War that killed millions across Central Europe. The movement permanently fractured Western Christianity and reshaped the political map of Europe.
+
+Document 6 - The Spanish Conquest of the Aztec Empire (1519-1521):
+Hernan Cortes landed on the coast of Mexico in 1519 with roughly 600 soldiers, 16 horses, and a handful of cannons to conquer the mighty Aztec Empire. He forged alliances with Indigenous groups like the Tlaxcalans who resented Aztec domination and tributary demands. The Spanish forces besieged the island capital of Tenochtitlan for 75 days, cutting off food and water supplies to the defenders. Smallpox and other European diseases devastated the Aztec population, killing millions who had no immunity to Old World pathogens. By August 1521, Emperor Cuauhtemoc surrendered, and the Aztec Empire was replaced by the colonial administration of New Spain.
+
+Document 7 - The Scientific Revolution (1543-1687):
+Nicolaus Copernicus published his heliocentric model of the solar system in 1543, fundamentally challenging the geocentric worldview that had dominated Western thought for over a millennium. Galileo Galilei's telescopic observations confirmed Copernican theory and brought him into direct conflict with the Catholic Church, which condemned his findings. Johannes Kepler formulated the laws of planetary motion, proving that planets travel in elliptical orbits rather than perfect circles. Isaac Newton's Principia Mathematica in 1687 unified terrestrial and celestial mechanics under a single mathematical framework of universal gravitation. The Scientific Revolution established empirical observation and mathematical reasoning as the foundations of modern scientific inquiry.
+
+Document 8 - The American Revolution (1775-1783):
+Tensions between Great Britain and its thirteen American colonies erupted into armed conflict at Lexington and Concord in April 1775 over issues of taxation without representation. The Continental Congress adopted the Declaration of Independence on July 4, 1776, articulating Enlightenment principles of natural rights and self-governance. George Washington led the Continental Army through years of hardship, including the brutal winter at Valley Forge, before the decisive victory at Yorktown in 1781. France's military alliance proved critical, providing troops, naval power, and financial support that tipped the balance against the British. The Treaty of Paris in 1783 formally recognized American independence and established the United States as a sovereign nation.
+
+Document 9 - The French Revolution (1789-1799):
+The storming of the Bastille on July 14, 1789, marked the explosive beginning of the French Revolution, driven by widespread famine, crushing taxation, and resentment of aristocratic privilege. The Declaration of the Rights of Man and of the Citizen proclaimed liberty, equality, and popular sovereignty as the foundation of the new political order. The Revolution descended into the Reign of Terror under Maximilien Robespierre, during which an estimated 17,000 people were executed by guillotine. The upheaval abolished the feudal system, disestablished the Catholic Church, and radically restructured French government and society. Napoleon Bonaparte seized power in 1799, ending the revolutionary decade but carrying its ideals of nationalism and legal reform across Europe.
+
+Document 10 - The Industrial Revolution (1760-1840):
+The Industrial Revolution began in Britain around 1760 with innovations in textile manufacturing, most notably the spinning jenny and the water frame, which mechanized cloth production. James Watt's improved steam engine became the driving force behind factories, railways, and steamships that transformed commerce and transportation. Urbanization accelerated as millions of rural workers migrated to cities like Manchester and Birmingham to work in factories under harsh conditions. Child labor, dangerous machinery, and 16-hour workdays prompted the emergence of labor movements and early factory legislation. The Industrial Revolution fundamentally altered global economic structures, shifting production from artisan workshops to large-scale mechanized industry.
+
+Document 11 - The Abolition of the Transatlantic Slave Trade (1807):
+The British Parliament passed the Slave Trade Act on March 25, 1807, making it illegal to buy or sell enslaved Africans throughout the British Empire. The abolition movement was fueled by decades of activism from figures like William Wilberforce, Olaudah Equiano, and the Society for Effecting the Abolition of the Slave Trade. The Royal Navy deployed a West Africa Squadron to patrol the Atlantic and intercept illegal slave ships, freeing thousands of captives. Despite the ban on trading, slavery itself persisted in British colonies until the Emancipation Act of 1833 formally freed over 800,000 enslaved people. The abolition movement inspired similar campaigns across Europe and the Americas, reshaping moral and legal attitudes toward human bondage.
+
+Document 12 - The Congress of Vienna (1814-1815):
+Following Napoleon's defeat, European leaders gathered in Vienna under the guidance of Austrian Foreign Minister Klemens von Metternich to redraw the map of post-Napoleonic Europe. The Congress sought to restore the balance of power by reinstating legitimate monarchies and creating buffer states to contain future French aggression. Key agreements included the creation of the German Confederation, the expansion of Prussia and Russia, and the restoration of the Bourbon dynasty in France. The Concert of Europe system established at Vienna maintained relative peace on the continent for nearly four decades until the Crimean War of 1853. The Congress of Vienna is often studied as an early example of multilateral diplomacy and international conflict resolution.
+
+Document 13 - The American Civil War (1861-1865):
+The American Civil War began on April 12, 1861, when Confederate forces bombarded Fort Sumter in Charleston Harbor, igniting a conflict rooted in slavery, states' rights, and economic rivalry. President Abraham Lincoln's Emancipation Proclamation of 1863 declared enslaved people in rebel states to be free, transforming the war into a crusade against human bondage. Battles at Gettysburg, Antietam, and Vicksburg proved decisive turning points that shifted momentum toward the Union cause. The war claimed over 620,000 lives, making it the deadliest conflict in American history, and left the Southern economy and infrastructure in ruins. General Robert E. Lee's surrender at Appomattox Court House on April 9, 1865, ended the war and began the turbulent era of Reconstruction.
+
+Document 14 - The Scramble for Africa (1881-1914):
+European powers carved up the African continent during the late 19th century, driven by economic interests in raw materials, strategic competition, and ideologies of racial and cultural superiority. The Berlin Conference of 1884-1885 established rules for colonial claims without consulting any African leaders or populations. Britain, France, Germany, Belgium, Portugal, and Italy imposed artificial borders that divided ethnic groups and merged rival communities into unstable colonial territories. King Leopold II of Belgium's personal rule over the Congo Free State became synonymous with extreme brutality, forced labor, and mass atrocities against the Congolese population. The Scramble for Africa created lasting political, economic, and social disruptions that continue to shape the continent's challenges today.
+
+Document 15 - World War I (1914-1918):
+The assassination of Archduke Franz Ferdinand of Austria-Hungary in Sarajevo on June 28, 1914, triggered a chain reaction of alliance obligations that plunged Europe into the First World War. Trench warfare on the Western Front created a devastating stalemate, with millions of soldiers dying in battles over mere yards of mud-soaked ground. New technologies including poison gas, tanks, machine guns, and aircraft transformed the nature of modern combat and inflicted unprecedented casualties. The entry of the United States in 1917 provided fresh troops and resources that helped break the deadlock in favor of the Allied Powers. The Treaty of Versailles in 1919 imposed punitive reparations on Germany and redrew the boundaries of Europe, sowing the seeds for future conflict.
+
+Document 16 - The Russian Revolution (1917):
+The February Revolution of 1917 toppled Tsar Nicholas II after decades of autocratic rule, food shortages, and catastrophic military defeats in World War I eroded public support for the monarchy. A provisional government led by Alexander Kerensky attempted democratic reforms but failed to address demands for peace, land, and bread. Vladimir Lenin and the Bolsheviks seized power in the October Revolution, promising workers' control of factories and immediate withdrawal from the war. The resulting civil war between the Red Army and White Army forces lasted until 1922 and caused millions of deaths from combat, famine, and disease. The Russian Revolution established the Soviet Union as the world's first communist state and fundamentally altered the global political landscape of the twentieth century.
+
+Document 17 - The Great Depression (1929-1939):
+The stock market crash of October 29, 1929, known as Black Tuesday, wiped out millions of investors and triggered the worst economic downturn in modern history. Banks failed by the thousands, unemployment in the United States soared to 25 percent, and industrial production plummeted by nearly half within three years. The crisis spread globally as international trade collapsed, devastating export-dependent economies in Europe, Latin America, and Asia. President Franklin D. Roosevelt's New Deal programs introduced Social Security, federal jobs programs, and financial regulations that reshaped the relationship between government and the economy. The Great Depression exposed fundamental weaknesses in laissez-faire capitalism and fueled the rise of extremist political movements in Germany, Japan, and elsewhere.
+
+Document 18 - World War II (1939-1945):
+Nazi Germany's invasion of Poland on September 1, 1939, initiated the deadliest conflict in human history, ultimately claiming an estimated 70 to 85 million lives worldwide. Adolf Hitler's regime perpetrated the Holocaust, systematically murdering six million Jews along with millions of Roma, disabled persons, political dissidents, and other targeted groups. The Allied powers of the United States, the Soviet Union, and Great Britain fought on multiple fronts from North Africa and the Pacific Islands to the beaches of Normandy. The dropping of atomic bombs on Hiroshima and Nagasaki in August 1945 forced Japan's surrender and ushered in the nuclear age. World War II reshaped the global order, leading to the creation of the United Nations, the beginning of the Cold War, and the decolonization of Asia and Africa.
+
+Document 19 - The Cold War (1947-1991):
+The Cold War divided the world into two ideological blocs led by the United States and the Soviet Union, each armed with nuclear arsenals capable of destroying civilization. Proxy wars in Korea, Vietnam, Afghanistan, and numerous other countries caused millions of casualties as the superpowers competed for global influence. The Cuban Missile Crisis of October 1962 brought the world to the brink of nuclear annihilation before a tense diplomatic resolution averted catastrophe. The space race, the arms race, and espionage defined the era, while the Iron Curtain separated democratic Western Europe from communist Eastern Europe for four decades. The fall of the Berlin Wall in November 1989 and the dissolution of the Soviet Union in December 1991 marked the end of the Cold War and the triumph of liberal democracy.
+
+Document 20 - The Civil Rights Movement (1954-1968):
+The United States Civil Rights Movement challenged systemic racial segregation and discrimination through nonviolent protest, legal action, and grassroots organizing. The Supreme Court's 1954 Brown v. Board of Education decision declared school segregation unconstitutional, overturning the separate but equal doctrine of Plessy v. Ferguson. Martin Luther King Jr. led the Montgomery Bus Boycott, the March on Washington, and the Selma-to-Montgomery marches, galvanizing national support for equality. The Civil Rights Act of 1964 and the Voting Rights Act of 1965 dismantled legal barriers to equal participation in American civic life. The movement's legacy endures as a model for nonviolent social change movements around the world, though the struggle for full racial equity continues.
+"
+#/mem    
+#/dump 
+#/trace rawpayload on
+
+/echo === History Rerank Comparison Script ===
+/echo Corpus loaded: 20 five-sentence history documents
+/echo Rerank Model A: ${rerank_model_a}
+/echo Rerank Model B: ${rerank_model_b}
+/echo Judge Model: ${judge_model}
+
+# =============================================================================
+# SECTION 3: SET DOCUMENT SOURCE FROM VARIABLE
+# =============================================================================
+
+/documents var=history_corpus
+
+# =============================================================================
+# SECTION 4: RERANK WITH MODEL A - cohere_reranker
+# =============================================================================
+
+set cohere_q1 = "${output_dir}/cohere_q1_empires.txt"
+set cohere_q2 = "${output_dir}/cohere_q2_constitutional.txt"
+set cohere_q3 = "${output_dir}/cohere_q3_pandemic.txt"
+set cohere_q4 = "${output_dir}/cohere_q4_military.txt"
+set cohere_q5 = "${output_dir}/cohere_q5_civil_rights.txt"
+
+/model ${rerank_model_a}
+/echo --- Running Cohere Rerank Queries ---
+
+# Query 1: Ancient/Medieval
+/rerank "fall of empires and collapse of civilizations in antiquity" top_n=5 split=paragraph items=1 return=summ
+/save ${cohere_q1}
+wait 1
+
+# Query 2: Constitutional Law
+/rerank "development of constitutional law and democratic governance" top_n=5 split=paragraph items=1 return=summ
+/save ${cohere_q2}
+wait 1
+
+# Query 3: Disease and Pandemic
+/rerank "pandemic disease impact on population and society" top_n=5 split=paragraph items=1 return=summ
+/save ${cohere_q3}
+wait 1
+
+# Query 4: Military Conflict
+/rerank "major military battles and wars that changed world history" top_n=5 split=paragraph items=1 return=summ
+/save ${cohere_q4}
+wait 1
+
+# Query 5: Social Justice
+/rerank "civil rights movements and abolition of slavery" top_n=5 split=paragraph items=1 return=summ
+/save ${cohere_q5}
+wait 1
+
+# Compile all Cohere results into one file via filebanks
+/filebank1 ${cohere_q1}
+/filebank2 ${cohere_q2}
+/filebank3 ${cohere_q3}
+/filebank4 ${cohere_q4}
+/filebank5 ${cohere_q5}
+
+/model ${judge_model}
+/multiline
+Compile the following 5 rerank result tables into a single document. Output them exactly as shown with query headers:
+
+=== Query 1: Empires/Collapse ===
+{filebank1}
+
+=== Query 2: Constitutional Law ===
+{filebank2}
+
+=== Query 3: Pandemic/Disease ===
+{filebank3}
+
+=== Query 4: Military Battles/Wars ===
+{filebank4}
+
+=== Query 5: Civil Rights/Abolition ===
+{filebank5}
+;;
+/multiline
+/save ${cohere_results}
+
+# =============================================================================
+# SECTION 5: RERANK WITH MODEL B - nvidia_reranker
+# =============================================================================
+
+set nvidia_q1 = "${output_dir}/nvidia_q1_empires.txt"
+set nvidia_q2 = "${output_dir}/nvidia_q2_constitutional.txt"
+set nvidia_q3 = "${output_dir}/nvidia_q3_pandemic.txt"
+set nvidia_q4 = "${output_dir}/nvidia_q4_military.txt"
+set nvidia_q5 = "${output_dir}/nvidia_q5_civil_rights.txt"
+
+/model ${rerank_model_b}
+/echo --- Running NVIDIA Rerank Queries ---
+
+/rerank "fall of empires and collapse of civilizations in antiquity" top_n=5 split=paragraph items=1 return=summ
+/save ${nvidia_q1}
+wait 1
+
+/rerank "development of constitutional law and democratic governance" top_n=5 split=paragraph items=1 return=summ
+/save ${nvidia_q2}
+wait 1
+
+/rerank "pandemic disease impact on population and society" top_n=5 split=paragraph items=1 return=summ
+/save ${nvidia_q3}
+wait 1
+
+/rerank "major military battles and wars that changed world history" top_n=5 split=paragraph items=1 return=summ
+/save ${nvidia_q4}
+wait 1
+
+/rerank "civil rights movements and abolition of slavery" top_n=5 split=paragraph items=1 return=summ
+/save ${nvidia_q5}
+wait 1
+
+# Compile all NVIDIA results into one file via filebanks
+/filebank1 ${nvidia_q1}
+/filebank2 ${nvidia_q2}
+/filebank3 ${nvidia_q3}
+/filebank4 ${nvidia_q4}
+/filebank5 ${nvidia_q5}
+
+/model ${judge_model}
+/multiline
+Compile the following 5 rerank result tables into a single document. Output them exactly as shown with query headers:
+
+=== Query 1: Empires/Collapse ===
+{filebank1}
+
+=== Query 2: Constitutional Law ===
+{filebank2}
+
+=== Query 3: Pandemic/Disease ===
+{filebank3}
+
+=== Query 4: Military Battles/Wars ===
+{filebank4}
+
+=== Query 5: Civil Rights/Abolition ===
+{filebank5}
+;;
+/multiline
+/save ${nvidia_results}
+
+# =============================================================================
+# SECTION 6: LOAD COMPILED RESULTS FOR JUDGING
+# =============================================================================
+
+/filebank1 ${cohere_results}
+/filebank2 ${nvidia_results}
+
+# =============================================================================
+# SECTION 7: MISTRAL JUDGE EVALUATION
+# =============================================================================
+
+/model ${judge_model}
+/echo --- Running Mistral Judge Evaluation ---
+
+/multiline
+You are an expert evaluator of semantic search and document reranking systems.
+You have been given reranking results from two models operating on the same
+corpus of 20 five-sentence documents about world history (from the Fall of Rome
+through the Civil Rights Movement). Both models answered the same 5 queries.
+
+The 5 queries tested were:
+1. "fall of empires and collapse of civilizations in antiquity"
+2. "development of constitutional law and democratic governance"
+3. "pandemic disease impact on population and society"
+4. "major military battles and wars that changed world history"
+5. "civil rights movements and abolition of slavery"
+
+=== MODEL A: Cohere Rerank Results (All 5 Queries) ===
+{filebank1}
+
+=== MODEL B: NVIDIA Rerank Results (All 5 Queries) ===
+{filebank2}
+
+=== EXPECTED DOCUMENT RELEVANCE (Ground Truth) ===
+
+Query 1 (Empires/Collapse):
+- Document 1 (Fall of Rome) - PRIMARY
+- Document 6 (Spanish Conquest of Aztecs) - SECONDARY
+- Document 14 (Scramble for Africa) - TERTIARY
+
+Query 2 (Constitutional Law):
+- Document 2 (Magna Carta) - PRIMARY
+- Document 8 (American Revolution) - SECONDARY
+- Document 9 (French Revolution) - TERTIARY
+
+Query 3 (Pandemic/Disease):
+- Document 3 (Black Death) - PRIMARY
+- Document 6 (Spanish Conquest - smallpox) - SECONDARY
+
+Query 4 (Military Battles/Wars):
+- Document 15 (World War I) - PRIMARY
+- Document 18 (World War II) - PRIMARY
+- Document 13 (American Civil War) - SECONDARY
+- Document 8 (American Revolution) - SECONDARY
+- Document 19 (Cold War - proxy wars) - TERTIARY
+
+Query 5 (Civil Rights/Abolition):
+- Document 20 (Civil Rights Movement) - PRIMARY
+- Document 11 (Abolition of Slave Trade) - PRIMARY
+- Document 13 (American Civil War - Emancipation) - SECONDARY
+
+=== EVALUATION CRITERIA ===
+
+For each query, evaluate both models on:
+1. **Precision** (1-10): Did the model rank the most relevant documents at the top?
+2. **Recall** (1-10): Did the model surface all the relevant documents in its top 5?
+3. **Ordering Quality** (1-10): Are PRIMARY ranked above SECONDARY above TERTIARY?
+4. **Score Spread** (1-10): Meaningful score differentiation between relevant and irrelevant?
+5. **False Positive Rate** (1-10, higher = fewer false positives): Irrelevant docs avoided?
+
+Provide per-query side-by-side tables, aggregate totals, final verdict, and recommendations.
+;;
+/multiline
+/save ${judge_report}
+
+# =============================================================================
+# SECTION 8: FINAL EXECUTIVE SUMMARY
+# =============================================================================
+
+/filebank3 ${judge_report}
+
+/clearfile
+/multiline
+Based on the comprehensive judge evaluation below, provide a concise executive summary:
+
+{filebank3}
+
+Your summary should include:
+1. Winner declaration (which reranker performed better overall)
+2. The aggregate scores for both models
+3. Which query type each model handled best
+4. A one-paragraph recommendation for practitioners choosing between these two rerankers
+;;
+/multiline
+/save ${final_verdict}
+
+/echo === Comparison Complete ===
+/echo Results saved to ${output_dir}/

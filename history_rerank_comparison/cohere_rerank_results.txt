@@ -1,0 +1,130 @@
+Here is the compiled document with all five rerank result tables, presented exactly as shown with their query headers:
+
+---
+
+=== Query 1: Empires/Collapse ===
+==========================================================================================
+ EASYRERANK RESULTS FOR QUERY: "fall of empires and collapse of civilizations in antiquity"
+ Backend: REMOTE | Model: cohere/rerank-v3.5 | Source: var=history_corpus
+==========================================================================================
+ Rank | Score  | Source Reference & Snippet
+------+--------+----------------------------------------------------------------------------
+ 1    | 0.5191 | Variable Index: 0
+      |        | "Document 1 - The Fall of Rome (476 AD): The Western Roman Empire of..."
+------+--------+----------------------------------------------------------------------------
+ 2    | 0.1658 | Variable Index: 2
+      |        | "Document 3 - The Black Death (1347-1351): The Black Death arrived i..."
+------+--------+----------------------------------------------------------------------------
+ 3    | 0.1199 | Variable Index: 5
+      |        | "Document 6 - The Spanish Conquest of the Aztec Empire (1519-1521): ..."
+------+--------+----------------------------------------------------------------------------
+ 4    | 0.0909 | Variable Index: 3
+      |        | "Document 4 - The Renaissance (14th-17th Century): The Renaissance b..."
+------+--------+----------------------------------------------------------------------------
+ 5    | 0.0706 | Variable Index: 6
+      |        | "Document 7 - The Scientific Revolution (1543-1687): Nicolaus Copern..."
+==========================================================================================
+Total results: 5
+==========================================================================================
+
+=== Query 2: Constitutional Law ===
+==========================================================================================
+ EASYRERANK RESULTS FOR QUERY: "development of constitutional law and democratic governance"
+ Backend: REMOTE | Model: cohere/rerank-v3.5 | Source: var=history_corpus
+==========================================================================================
+ Rank | Score  | Source Reference & Snippet
+------+--------+----------------------------------------------------------------------------
+ 1    | 0.6340 | Variable Index: 1
+      |        | "Document 2 - The Magna Carta (1215): King John of England sealed th..."
+------+--------+----------------------------------------------------------------------------
+ 2    | 0.1512 | Variable Index: 7
+      |        | "Document 8 - The American Revolution (1775-1783): Tensions between ..."
+------+--------+----------------------------------------------------------------------------
+ 3    | 0.1327 | Variable Index: 12
+      |        | "Document 13 - The American Civil War (1861-1865): The American Civi..."
+------+--------+----------------------------------------------------------------------------
+ 4    | 0.1323 | Variable Index: 0
+      |        | "Document 1 - The Fall of Rome (476 AD): The Western Roman Empire of..."
+------+--------+----------------------------------------------------------------------------
+ 5    | 0.1051 | Variable Index: 8
+      |        | "Document 9 - The French Revolution (1789-1799): The storming of the..."
+==========================================================================================
+Total results: 5
+==========================================================================================
+
+=== Query 3: Pandemic/Disease ===
+==========================================================================================
+ EASYRERANK RESULTS FOR QUERY: "pandemic disease impact on population and society"
+ Backend: REMOTE | Model: cohere/rerank-v3.5 | Source: var=history_corpus
+==========================================================================================
+ Rank | Score  | Source Reference & Snippet
+------+--------+----------------------------------------------------------------------------
+ 1    | 0.3462 | Variable Index: 2
+      |        | "Document 3 - The Black Death (1347-1351): The Black Death arrived i..."
+------+--------+----------------------------------------------------------------------------
+ 2    | 0.0535 | Variable Index: 5
+      |        | "Document 6 - The Spanish Conquest of the Aztec Empire (1519-1521): ..."
+------+--------+----------------------------------------------------------------------------
+ 3    | 0.0394 | Variable Index: 17
+      |        | "Document 18 - World War II (1939-1945): Nazi Germany's invasion of ..."
+------+--------+----------------------------------------------------------------------------
+ 4    | 0.0303 | Variable Index: 13
+      |        | "Document 14 - The Scramble for Africa (1881-1914): European powers ..."
+------+--------+----------------------------------------------------------------------------
+ 5    | 0.0298 | Variable Index: 16
+      |        | "Document 17 - The Great Depression (1929-1939): The stock market cr..."
+==========================================================================================
+Total results: 5
+==========================================================================================
+
+=== Query 4: Military Battles/Wars ===
+==========================================================================================
+ EASYRERANK RESULTS FOR QUERY: "major military battles and wars that changed world history"
+ Backend: REMOTE | Model: cohere/rerank-v3.5 | Source: var=history_corpus
+==========================================================================================
+ Rank | Score  | Source Reference & Snippet
+------+--------+----------------------------------------------------------------------------
+ 1    | 0.5801 | Variable Index: 17
+      |        | "Document 18 - World War II (1939-1945): Nazi Germany's invasion of ..."
+------+--------+----------------------------------------------------------------------------
+ 2    | 0.4777 | Variable Index: 14
+      |        | "Document 15 - World War I (1914-1918): The assassination of Archduk..."
+------+--------+----------------------------------------------------------------------------
+ 3    | 0.4663 | Variable Index: 18
+      |        | "Document 19 - The Cold War (1947-1991): The Cold War divided the wo..."
+------+--------+----------------------------------------------------------------------------
+ 4    | 0.3372 | Variable Index: 15
+      |        | "Document 16 - The Russian Revolution (1917): The February Revolutio..."
+------+--------+----------------------------------------------------------------------------
+ 5    | 0.3261 | Variable Index: 7
+      |        | "Document 8 - The American Revolution (1775-1783): Tensions between ..."
+==========================================================================================
+Total results: 5
+==========================================================================================
+
+=== Query 5: Civil Rights/Abolition ===
+==========================================================================================
+ EASYRERANK RESULTS FOR QUERY: "civil rights movements and abolition of slavery"
+ Backend: REMOTE | Model: cohere/rerank-v3.5 | Source: var=history_corpus
+==========================================================================================
+ Rank | Score  | Source Reference & Snippet
+------+--------+----------------------------------------------------------------------------
+ 1    | 0.5577 | Variable Index: 19
+      |        | "Document 20 - The Civil Rights Movement (1954-1968): The United Sta..."
+------+--------+----------------------------------------------------------------------------
+ 2    | 0.5491 | Variable Index: 10
+      |        | "Document 11 - The Abolition of the Transatlantic Slave Trade (1807)..."
+------+--------+----------------------------------------------------------------------------
+ 3    | 0.2796 | Variable Index: 12
+      |        | "Document 13 - The American Civil War (1861-1865): The American Civi..."
+------+--------+----------------------------------------------------------------------------
+ 4    | 0.2033 | Variable Index: 7
+      |        | "Document 8 - The American Revolution (1775-1783): Tensions between ..."
+------+--------+----------------------------------------------------------------------------
+ 5    | 0.1866 | Variable Index: 17
+      |        | "Document 18 - World War II (1939-1945): Nazi Germany's invasion of ..."
+==========================================================================================
+Total results: 5
+==========================================================================================
+
+---

@@ -1,0 +1,23 @@
+==========================================================================================
+ EASYRERANK RESULTS FOR QUERY: "pandemic disease impact on population and society"
+ Backend: REMOTE | Model: nvidia/llama-nemotron-rerank-vl-1b-v2:free | Source: var=history_corpus
+==========================================================================================
+ Rank |  Score | Source Reference & Snippet
+------+--------+----------------------------------------------------------------------------
+   1  | 0.0242 | Variable Index: 2
+      |        | "Document 3 - The Black Death (1347-1351): The Black Death arrived i..."
+------+--------+----------------------------------------------------------------------------
+   2  | 0.0014 | Variable Index: 5
+      |        | "Document 6 - The Spanish Conquest of the Aztec Empire (1519-1521): ..."
+------+--------+----------------------------------------------------------------------------
+   3  | 0.0008 | Variable Index: 8
+      |        | "Document 9 - The French Revolution (1789-1799): The storming of the..."
+------+--------+----------------------------------------------------------------------------
+   4  | 0.0007 | Variable Index: 16
+      |        | "Document 17 - The Great Depression (1929-1939): The stock market cr..."
+------+--------+----------------------------------------------------------------------------
+   5  | 0.0007 | Variable Index: 9
+      |        | "Document 10 - The Industrial Revolution (1760-1840): The Industrial..."
+==========================================================================================
+Total results: 5
+==========================================================================================

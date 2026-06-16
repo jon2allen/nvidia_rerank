@@ -1,0 +1,23 @@
+==========================================================================================
+ EASYRERANK RESULTS FOR QUERY: "pharmaceutical drug development clinical trials FDA approval pipeline"
+ Backend: REMOTE | Model: cohere/rerank-v3.5 | Source: var=financial_corpus
+==========================================================================================
+ Rank |  Score | Source Reference & Snippet
+------+--------+----------------------------------------------------------------------------
+   1  | 0.5039 | Variable Index: 19
+      |        | "Document 20 - Eli Lilly and Company (LLY): Eli Lilly achieved a mar..."
+------+--------+----------------------------------------------------------------------------
+   2  | 0.1758 | Variable Index: 11
+      |        | "Document 12 - Pfizer Inc (PFE): Pfizer reported 2025 revenue of 61 ..."
+------+--------+----------------------------------------------------------------------------
+   3  | 0.0804 | Variable Index: 15
+      |        | "Document 16 - Johnson and Johnson (JNJ): Johnson and Johnson report..."
+------+--------+----------------------------------------------------------------------------
+   4  | 0.0630 | Variable Index: 4
+      |        | "Document 5 - Berkshire Hathaway (BRK): Berkshire Hathaway reported ..."
+------+--------+----------------------------------------------------------------------------
+   5  | 0.0471 | Variable Index: 1
+      |        | "Document 2 - JPMorgan Chase (JPM): JPMorgan Chase reported net inco..."
+==========================================================================================
+Total results: 5
+==========================================================================================

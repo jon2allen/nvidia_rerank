@@ -1,0 +1,23 @@
+==========================================================================================
+ EASYRERANK RESULTS FOR QUERY: "oil production refining fossil fuel energy exploration and drilling"
+ Backend: REMOTE | Model: nvidia/llama-nemotron-rerank-vl-1b-v2:free | Source: var=financial_corpus
+==========================================================================================
+ Rank |  Score | Source Reference & Snippet
+------+--------+----------------------------------------------------------------------------
+   1  | 0.0050 | Variable Index: 9
+      |        | "Document 10 - Exxon Mobil Corporation (XOM): Exxon Mobil reported 2..."
+------+--------+----------------------------------------------------------------------------
+   2  | 0.0024 | Variable Index: 17
+      |        | "Document 18 - Chevron Corporation (CVX): Chevron reported 2025 net ..."
+------+--------+----------------------------------------------------------------------------
+   3  | 0.0002 | Variable Index: 4
+      |        | "Document 5 - Berkshire Hathaway (BRK): Berkshire Hathaway reported ..."
+------+--------+----------------------------------------------------------------------------
+   4  | 0.0002 | Variable Index: 18
+      |        | "Document 19 - Mastercard Inc (MA): Mastercard reported 2025 net rev..."
+------+--------+----------------------------------------------------------------------------
+   5  | 0.0002 | Variable Index: 1
+      |        | "Document 2 - JPMorgan Chase (JPM): JPMorgan Chase reported net inco..."
+==========================================================================================
+Total results: 5
+==========================================================================================

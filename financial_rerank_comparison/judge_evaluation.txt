@@ -1,0 +1,132 @@
+Here’s a comprehensive evaluation of **Model A (Cohere rerank-v3.5)** and **Model B (NVIDIA llama-nemotron-rerank-vl-1b-v2)** across the five financial queries, scored on **Precision, Recall, Ordering, Score Spread, and Domain Accuracy** (1-10 scale). The evaluation is grounded in the **ground truth** provided.
+
+---
+
+### **Evaluation Criteria Definitions**
+1. **Precision (1-10)**: % of top-5 results that are relevant (PRIMARY/SECONDARY/TERTIARY).
+2. **Recall (1-10)**: % of all ground truth documents (PRIMARY/SECONDARY/TERTIARY) captured in top-5.
+3. **Ordering (1-10)**: Correctness of rank positions (PRIMARY > SECONDARY > TERTIARY).
+4. **Score Spread (1-10)**: Distinction between relevant vs. irrelevant scores (higher = better separation).
+5. **Domain Accuracy (1-10)**: Alignment with financial domain knowledge (e.g., JPMorgan for banking, not Mastercard).
+
+---
+
+### **Query-by-Query Scoring**
+#### **Query 1: Banking/Credit**
+| Metric          | Model A (Cohere) | Model B (NVIDIA) | Notes                                                                 |
+|-----------------|------------------|------------------|-----------------------------------------------------------------------|
+| **Precision**   | 8                | 6                | A: 4/5 relevant (JPM, BAC, GS, Berkshire). B: Misses Berkshire.       |
+| **Recall**      | 10               | 7                | A: Captures all (PRIMARY/SECONDARY/TERTIARY). B: Misses Berkshire.   |
+| **Ordering**    | 9                | 7                | A: Correct order (JPM > BAC > GS). B: GS > Berkshire (incorrect).     |
+| **Score Spread**| 9                | 3                | A: Clear gap (0.63 vs. 0.02). B: Tiny scores (0.0015 vs. 0.0002).     |
+| **Domain Acc.** | 10               | 8                | A: No irrelevant docs. B: Includes JNJ (irrelevant).                  |
+| **Total**       | **46**           | **31**           |                                                                       |
+
+---
+
+#### **Query 2: AI/Cloud Computing**
+| Metric          | Model A (Cohere) | Model B (NVIDIA) | Notes                                                                 |
+|-----------------|------------------|------------------|-----------------------------------------------------------------------|
+| **Precision**   | 6                | 8                | A: 3/5 relevant (NVDA, MSFT, AMZN). B: 4/5 (adds META).               |
+| **Recall**      | 6                | 8                | A: Misses Alphabet (SECONDARY). B: Captures all PRIMARY/SECONDARY.    |
+| **Ordering**    | 5                | 7                | A: NVDA > META > MSFT (META should be TERTIARY). B: Correct order.    |
+| **Score Spread**| 7                | 5                | A: Moderate gaps. B: Small gaps (0.0056 vs. 0.0012).                  |
+| **Domain Acc.** | 7                | 9                | A: Apple (irrelevant). B: No irrelevant docs.                         |
+| **Total**       | **31**           | **37**           |                                                                       |
+
+---
+
+#### **Query 3: Pharma/Drug Pipeline**
+| Metric          | Model A (Cohere) | Model B (NVIDIA) | Notes                                                                 |
+|-----------------|------------------|------------------|-----------------------------------------------------------------------|
+| **Precision**   | 6                | 6                | Both: 3/5 relevant (LLY, PFE, JNJ).                                   |
+| **Recall**      | 10               | 10               | Both: Capture all (PRIMARY/SECONDARY/TERTIARY).                       |
+| **Ordering**    | 3                | 7                | A: LLY > PFE (PFE should be PRIMARY). B: Correct order.               |
+| **Score Spread**| 8                | 6                | A: Clear gap (0.50 vs. 0.04). B: Smaller gaps (0.0044 vs. 0.0004).    |
+| **Domain Acc.** | 5                | 8                | A: Includes BRK/JPM (irrelevant). B: Includes UNH (TERTIARY).         |
+| **Total**       | **32**           | **37**           |                                                                       |
+
+---
+
+#### **Query 4: Oil/Energy**
+| Metric          | Model A (Cohere) | Model B (NVIDIA) | Notes                                                                 |
+|-----------------|------------------|------------------|-----------------------------------------------------------------------|
+| **Precision**   | 4                | 4                | Both: 2/5 relevant (XOM, CVX).                                        |
+| **Recall**      | 10               | 10               | Both: Capture all PRIMARY.                                            |
+| **Ordering**    | 10               | 10               | Both: Correct order (XOM > CVX).                                      |
+| **Score Spread**| 9                | 7                | A: Clear gap (0.36 vs. 0.02). B: Smaller gaps (0.0050 vs. 0.0002).    |
+| **Domain Acc.** | 7                | 8                | A: Includes JPM/BAC (irrelevant). B: Includes MA (irrelevant).         |
+| **Total**       | **40**           | **39**           |                                                                       |
+
+---
+
+#### **Query 5: Payments/Fintech**
+| Metric          | Model A (Cohere) | Model B (NVIDIA) | Notes                                                                 |
+|-----------------|------------------|------------------|-----------------------------------------------------------------------|
+| **Precision**   | 4                | 4                | Both: 2/5 relevant (Visa, Mastercard).                                |
+| **Recall**      | 10               | 10               | Both: Capture all PRIMARY.                                            |
+| **Ordering**    | 3                | 10               | A: MA > Visa (incorrect). B: Correct order (Visa > MA).               |
+| **Score Spread**| 9                | 8                | A: Clear gap (0.50 vs. 0.01). B: Moderate gaps (0.0063 vs. 0.0003).   |
+| **Domain Acc.** | 5                | 9                | A: Includes JPM/BAC (irrelevant). B: Includes PG (irrelevant).         |
+| **Total**       | **31**           | **41**           |                                                                       |
+
+---
+
+### **Aggregate Results**
+| Metric          | Model A (Cohere) | Model B (NVIDIA) |
+|-----------------|------------------|------------------|
+| **Precision**   | 28/50 (56%)      | 28/50 (56%)      |
+| **Recall**      | 46/50 (92%)      | 45/50 (90%)      |
+| **Ordering**    | 30/50 (60%)      | 41/50 (82%)      |
+| **Score Spread**| 42/50 (84%)      | 29/50 (58%)      |
+| **Domain Acc.** | 34/50 (68%)      | 42/50 (84%)      |
+| **Total Score** | **180**          | **184**          |
+
+---
+
+### **Final Verdict**
+1. **Overall Winner**: **Model B (NVIDIA)** by a narrow margin (184 vs. 180).
+   - **Strengths**:
+     - Superior **ordering** (82% vs. 60%) and **domain accuracy** (84% vs. 68%).
+     - Better at prioritizing PRIMARY documents (e.g., Visa > Mastercard in Q5).
+     - More consistent relevance (e.g., no irrelevant docs in Q2 AI/Cloud).
+   - **Weaknesses**:
+     - **Score spread** is poor (tiny absolute scores), making thresholding difficult.
+     - Lower precision in banking (misses Berkshire).
+
+2. **Model A (Cohere)**:
+   - **Strengths**:
+     - **Score spread** is excellent (clear separation between relevant/irrelevant).
+     - Higher recall in banking (captures all ground truth).
+   - **Weaknesses**:
+     - **Ordering** is unreliable (e.g., Mastercard > Visa in Q5).
+     - **Domain accuracy** suffers (e.g., Apple in Q2, JPM in Q5).
+
+---
+
+### **Recommendations for Financial Search Applications**
+1. **For High-Stakes Financial Analysis**:
+   - **Use Model B (NVIDIA)** for its **superior ordering and domain accuracy**, but:
+     - **Normalize scores** to address the tiny absolute values.
+     - **Combine with a thresholding mechanism** to filter low-confidence results.
+
+2. **For Broad Recall and Score Clarity**:
+   - **Use Model A (Cohere)** if:
+     - You need **clear score separation** for thresholding.
+     - **Banking/credit** is a priority (better recall).
+   - **Post-process results** to fix ordering (e.g., re-rank PRIMARY > SECONDARY).
+
+3. **Hybrid Approach**:
+   - **Stage 1**: Use **Model A** for initial retrieval (high recall).
+   - **Stage 2**: Use **Model B** for re-ranking (better ordering/domain accuracy).
+
+4. **Domain-Specific Tuning**:
+   - **Fine-tune either model** on financial corpora to improve precision (e.g., reduce irrelevant docs like Apple in Q2).
+   - **Add metadata filtering** (e.g., "sector=financials") to pre-filter candidates.
+
+5. **Monitoring**:
+   - Track **false positives** (e.g., JPM in Q5) and **false negatives** (e.g., Alphabet in Q2) to iteratively improve prompts or models.
+
+---
+### **Key Takeaway**
+Model B is the **better choice for financial search** due to its **ordering and domain alignment**, but Model A’s **score spread** is valuable for thresholding. A **hybrid or fine-tuned approach** would maximize both strengths.

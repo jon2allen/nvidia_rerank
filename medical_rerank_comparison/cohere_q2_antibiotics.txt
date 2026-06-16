@@ -1,0 +1,23 @@
+==========================================================================================
+ EASYRERANK RESULTS FOR QUERY: "antibiotic treatment for bacterial infections and resistance"
+ Backend: REMOTE | Model: cohere/rerank-v3.5 | Source: var=medical_corpus
+==========================================================================================
+ Rank |  Score | Source Reference & Snippet
+------+--------+----------------------------------------------------------------------------
+   1  | 0.6520 | Variable Index: 2
+      |        | "Document 3 - Amoxicillin (Bacterial Infections): Amoxicillin is a b..."
+------+--------+----------------------------------------------------------------------------
+   2  | 0.6030 | Variable Index: 14
+      |        | "Document 15 - Azithromycin (Bacterial Infections): Azithromycin is ..."
+------+--------+----------------------------------------------------------------------------
+   3  | 0.1372 | Variable Index: 4
+      |        | "Document 5 - Omeprazole (Gastric Acid Disorders): Omeprazole is a p..."
+------+--------+----------------------------------------------------------------------------
+   4  | 0.0921 | Variable Index: 16
+      |        | "Document 17 - Monoclonal Antibody Therapy (Immunotherapy): Monoclon..."
+------+--------+----------------------------------------------------------------------------
+   5  | 0.0459 | Variable Index: 11
+      |        | "Document 12 - Prednisone (Inflammatory Conditions): Prednisone is a..."
+==========================================================================================
+Total results: 5
+==========================================================================================

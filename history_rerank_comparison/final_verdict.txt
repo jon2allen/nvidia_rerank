@@ -1,0 +1,10 @@
+### **Executive Summary: Reranker Evaluation (Cohere vs. NVIDIA)**
+
+**Winner:** **Cohere Rerank (Model A)** outperformed NVIDIA Rerank (Model B) across all evaluation criteria, scoring **215/250 (86%)** vs. NVIDIA’s **177/250 (71%)**. Cohere demonstrated superior precision (94% vs. 88%), recall (82% vs. 62%), and ranking quality, with clearer score separation and fewer false positives.
+
+**Query Performance:**
+- **Cohere excelled** in queries requiring nuanced relevance (e.g., "constitutional law," "civil rights") and complex historical topics (e.g., "fall of empires"), where its ability to prioritize primary/secondary sources and avoid noise was critical.
+- **NVIDIA performed best** on straightforward queries (e.g., "pandemic impact") but struggled with recall and score differentiation, particularly for secondary/tertiary documents.
+
+**Recommendation for Practitioners:**
+For production use, **Cohere Rerank is the clear choice** due to its robust precision, recall, and reliable score thresholds, which simplify filtering irrelevant results. NVIDIA’s model may suit lightweight applications where latency is critical, but it requires score normalization and fine-tuning to address its recall gaps and near-zero score distributions. Hybrid approaches (e.g., using Cohere for high-stakes queries) or post-processing NVIDIA’s outputs could mitigate its limitations. For historical or multi-faceted queries, Cohere’s consistency is unmatched.

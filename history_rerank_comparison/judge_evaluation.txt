@@ -1,0 +1,116 @@
+Here’s a detailed evaluation of **Model A (Cohere Rerank)** and **Model B (NVIDIA Rerank)** across the five queries, using the provided ground truth and evaluation criteria.
+
+---
+
+### **Per-Query Evaluation**
+*(Scores: 1-10, higher = better)*
+
+#### **Query 1: "fall of empires and collapse of civilizations in antiquity"**
+| Criteria               | Model A (Cohere) | Model B (NVIDIA) | Notes                                                                 |
+|------------------------|------------------|------------------|-----------------------------------------------------------------------|
+| **Precision**          | 9                | 7                | Cohere ranks **Doc 1 (PRIMARY)** 1st; NVIDIA ranks it 1st but with tiny score spread. |
+| **Recall**             | 6                | 6                | Both miss **Doc 14 (TERTIARY)**.                                      |
+| **Ordering Quality**   | 9                | 7                | Cohere: PRIMARY > SECONDARY (Doc 6). NVIDIA: PRIMARY > SECONDARY but weak separation. |
+| **Score Spread**       | 8                | 3                | Cohere: Clear gap (0.5191 vs. 0.1658). NVIDIA: Scores are near-zero.  |
+| **False Positive Rate**| 8                | 7                | Cohere avoids irrelevant docs (e.g., Renaissance). NVIDIA includes WWII. |
+
+---
+
+#### **Query 2: "development of constitutional law and democratic governance"**
+| Criteria               | Model A (Cohere) | Model B (NVIDIA) | Notes                                                                 |
+|------------------------|------------------|------------------|-----------------------------------------------------------------------|
+| **Precision**          | 10               | 9                | Both rank **Doc 2 (PRIMARY)** 1st. Cohere’s 2nd (Doc 8) is better.    |
+| **Recall**             | 10               | 6                | Cohere includes **Doc 8 (SECONDARY)** and **Doc 9 (TERTIARY)**. NVIDIA misses Doc 9. |
+| **Ordering Quality**   | 10               | 8                | Cohere: PRIMARY > SECONDARY > TERTIARY. NVIDIA: PRIMARY > TERTIARY (Doc 8) but skips SECONDARY. |
+| **Score Spread**       | 9                | 5                | Cohere: 0.6340 vs. 0.1512. NVIDIA: 0.0490 vs. 0.0020.                |
+| **False Positive Rate**| 9                | 7                | Cohere avoids irrelevant docs (e.g., Fall of Rome). NVIDIA includes Civil Rights. |
+
+---
+
+#### **Query 3: "pandemic disease impact on population and society"**
+| Criteria               | Model A (Cohere) | Model B (NVIDIA) | Notes                                                                 |
+|------------------------|------------------|------------------|-----------------------------------------------------------------------|
+| **Precision**          | 8                | 9                | Both rank **Doc 3 (PRIMARY)** 1st. NVIDIA’s 2nd (Doc 6) is better.    |
+| **Recall**             | 5                | 5                | Both miss **Doc 6 (SECONDARY)** in top 2 (Cohere ranks it 2nd but with low score). |
+| **Ordering Quality**   | 7                | 8                | NVIDIA: PRIMARY > SECONDARY (Doc 6). Cohere: PRIMARY > irrelevant (WWII). |
+| **Score Spread**       | 6                | 8                | Cohere: 0.3462 vs. 0.0535. NVIDIA: 0.0242 vs. 0.0014 (better spread). |
+| **False Positive Rate**| 5                | 7                | Cohere includes WWII/Great Depression. NVIDIA avoids major false positives. |
+
+---
+
+#### **Query 4: "major military battles and wars that changed world history"**
+| Criteria               | Model A (Cohere) | Model B (NVIDIA) | Notes                                                                 |
+|------------------------|------------------|------------------|-----------------------------------------------------------------------|
+| **Precision**          | 10               | 9                | Cohere ranks **WWII (PRIMARY)** and **WWI (PRIMARY)** 1st/2nd. NVIDIA matches but with tiny scores. |
+| **Recall**             | 10               | 8                | Cohere includes **Civil War (SECONDARY)** and **American Revolution (SECONDARY)**. NVIDIA misses Revolution. |
+| **Ordering Quality**   | 9                | 8                | Cohere: PRIMARY > SECONDARY > TERTIARY. NVIDIA: PRIMARY > SECONDARY (Civil War) but skips Revolution. |
+| **Score Spread**       | 9                | 4                | Cohere: 0.5801 vs. 0.3261. NVIDIA: 0.0050 vs. 0.0018.                |
+| **False Positive Rate**| 10               | 9                | Both avoid irrelevant docs (e.g., Renaissance).                       |
+
+---
+
+#### **Query 5: "civil rights movements and abolition of slavery"**
+| Criteria               | Model A (Cohere) | Model B (NVIDIA) | Notes                                                                 |
+|------------------------|------------------|------------------|-----------------------------------------------------------------------|
+| **Precision**          | 10               | 10               | Both rank **Civil Rights (PRIMARY)** and **Abolition (PRIMARY)** 1st/2nd. |
+| **Recall**             | 10               | 6                | Cohere includes **Civil War (SECONDARY)**. NVIDIA misses it.          |
+| **Ordering Quality**   | 10               | 8                | Cohere: PRIMARY > SECONDARY. NVIDIA: PRIMARY > irrelevant (Industrial Revolution). |
+| **Score Spread**       | 9                | 6                | Cohere: 0.5577 vs. 0.2796. NVIDIA: 0.0061 vs. 0.0011.                |
+| **False Positive Rate**| 9                | 7                | Cohere avoids irrelevant docs. NVIDIA includes Industrial Revolution. |
+
+---
+
+### **Aggregate Scores**
+| Criteria               | Model A (Cohere) | Model B (NVIDIA) |
+|------------------------|------------------|------------------|
+| **Precision**          | 47/50 (94%)      | 44/50 (88%)      |
+| **Recall**             | 41/50 (82%)      | 31/50 (62%)      |
+| **Ordering Quality**   | 45/50 (90%)      | 39/50 (78%)      |
+| **Score Spread**       | 41/50 (82%)      | 26/50 (52%)      |
+| **False Positive Rate**| 41/50 (82%)      | 37/50 (74%)      |
+| **Total**              | **215/250**      | **177/250**      |
+
+---
+
+### **Final Verdict**
+**Winner: Cohere Rerank (Model A)**
+- **Strengths**:
+  - Consistently ranks **PRIMARY** documents at the top with clear score separation.
+  - Higher recall (captures more relevant docs in top 5).
+  - Better ordering quality (PRIMARY > SECONDARY > TERTIARY).
+  - More meaningful score spreads (easier to threshold).
+- **Weaknesses**:
+  - Minor false positives (e.g., Black Death in Query 1, WWII in Query 3).
+
+**Model B (NVIDIA) Performance**:
+- **Strengths**:
+  - Decent precision for PRIMARY docs (e.g., Queries 1, 2, 5).
+  - Avoids major false positives in some queries (e.g., Query 3).
+- **Weaknesses**:
+  - **Poor score spread**: Near-zero scores make ranking unreliable.
+  - **Lower recall**: Frequently misses SECONDARY/TERTIARY docs (e.g., Queries 2, 4, 5).
+  - **Ordering issues**: Skips SECONDARY docs (e.g., American Revolution in Query 4).
+
+---
+
+### **Recommendations**
+1. **For Production Use**:
+   - **Choose Cohere Rerank** for its superior precision, recall, and score differentiation.
+   - Use **score thresholds** (e.g., discard docs with scores < 0.1) to filter noise.
+
+2. **For NVIDIA Rerank Improvement**:
+   - **Normalize scores**: Rescale outputs to a meaningful range (e.g., 0–1).
+   - **Fine-tune on historical data**: Improve recall for SECONDARY/TERTIARY docs.
+   - **Hybrid approach**: Combine with Cohere for high-confidence reranking.
+
+3. **Query-Specific Adjustments**:
+   - For **pandemic queries**, both models could benefit from explicit training on disease-related historical events.
+   - For **military/wars**, ensure proxy wars (e.g., Cold War) are weighted appropriately.
+
+4. **Future Testing**:
+   - Evaluate on **longer documents** (current corpus has 5-sentence docs).
+   - Test **multi-lingual queries** if applicable.
+   - Assess **latency** (Cohere may have higher inference time).
+
+---
+**Final Note**: Cohere’s performance aligns closely with ground truth, while NVIDIA’s model shows promise but requires score calibration and recall improvements.

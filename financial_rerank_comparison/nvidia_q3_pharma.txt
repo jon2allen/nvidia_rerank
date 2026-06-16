@@ -1,0 +1,23 @@
+==========================================================================================
+ EASYRERANK RESULTS FOR QUERY: "pharmaceutical drug development clinical trials FDA approval pipeline"
+ Backend: REMOTE | Model: nvidia/llama-nemotron-rerank-vl-1b-v2:free | Source: var=financial_corpus
+==========================================================================================
+ Rank |  Score | Source Reference & Snippet
+------+--------+----------------------------------------------------------------------------
+   1  | 0.0044 | Variable Index: 19
+      |        | "Document 20 - Eli Lilly and Company (LLY): Eli Lilly achieved a mar..."
+------+--------+----------------------------------------------------------------------------
+   2  | 0.0014 | Variable Index: 11
+      |        | "Document 12 - Pfizer Inc (PFE): Pfizer reported 2025 revenue of 61 ..."
+------+--------+----------------------------------------------------------------------------
+   3  | 0.0013 | Variable Index: 15
+      |        | "Document 16 - Johnson and Johnson (JNJ): Johnson and Johnson report..."
+------+--------+----------------------------------------------------------------------------
+   4  | 0.0005 | Variable Index: 8
+      |        | "Document 9 - UnitedHealth Group (UNH): UnitedHealth Group generated..."
+------+--------+----------------------------------------------------------------------------
+   5  | 0.0004 | Variable Index: 1
+      |        | "Document 2 - JPMorgan Chase (JPM): JPMorgan Chase reported net inco..."
+==========================================================================================
+Total results: 5
+==========================================================================================

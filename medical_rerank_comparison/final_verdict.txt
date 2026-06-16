@@ -1,0 +1,14 @@
+### **Executive Summary: Reranker Model Evaluation for Medical Search**
+
+**Winner**: **Model A (Cohere rerank-v3.5)** narrowly outperforms Model B (NVIDIA Llama-Nemotron) due to superior **score spread** (8.0 vs. 7.2) and **interpretability**, critical for clinical decision-making. Both models tie in **precision (8.0)**, **recall (9.4)**, and **domain accuracy (8.6)**, but Model A’s clearer distinction between relevant/irrelevant documents gives it the edge.
+
+**Aggregate Scores**:
+- **Model A**: 41.0/50 (Precision: 8.0, Recall: 9.4, Ordering: 8.0, Spread: 8.0, Domain Accuracy: 8.6).
+- **Model B**: 41.6/50 (Precision: 8.0, Recall: 9.4, Ordering: 8.4, Spread: 7.2, Domain Accuracy: 8.6).
+
+**Best Query Types**:
+- **Model A**: **Antibiotics** (perfect ordering) and **adverse reactions** (better score separation for high-stakes queries).
+- **Model B**: **Immunotherapy** and **diabetes** (tighter score distribution for broad retrieval).
+
+**Recommendation for Medical/Pharmaceutical Search**:
+For **clinical applications**, prioritize **Model A (Cohere)** for its **higher score interpretability**, reducing false positives in critical queries (e.g., adverse reactions). However, deploy a **hybrid system**—using Model B for initial retrieval and Model A for reranking—paired with **pharmacological rule-based filters** (e.g., excluding statins for non-cardiovascular queries) to mitigate domain inaccuracies. Future improvements should focus on **fine-tuning with medical corpora** and integrating **structured drug data** (e.g., ATC codes) to enhance relevance and safety.

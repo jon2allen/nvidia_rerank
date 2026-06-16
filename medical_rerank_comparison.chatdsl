@@ -1,0 +1,277 @@
+# Medical/Drug Rerank Comparison Script
+# Compares cohere_reranker vs nvidia_reranker on 20 medical/pharmaceutical documents
+# Uses mistral_1 as judge to evaluate scoring quality
+
+# =============================================================================
+# SECTION 1: CONFIGURATION
+# =============================================================================
+
+set rerank_model_a = "cohere_reranker"
+set rerank_model_b = "nvidia_reranker"
+set judge_model = "mistral_1"
+set output_dir = "medical_rerank_comparison"
+set cohere_results = "${output_dir}/cohere_rerank_results.txt"
+set nvidia_results = "${output_dir}/nvidia_rerank_results.txt"
+set judge_report = "${output_dir}/judge_evaluation.txt"
+set final_verdict = "${output_dir}/final_verdict.txt"
+
+# =============================================================================
+# SECTION 2: MEDICAL/DRUG DOCUMENT CORPUS (20 x 5-sentence documents)
+# =============================================================================
+
+set medical_corpus = "
+Document 1 - Metformin (Type 2 Diabetes):
+Metformin hydrochloride is the first-line oral hypoglycemic agent for type 2 diabetes mellitus, reducing hepatic glucose production and improving insulin sensitivity. The drug belongs to the biguanide class and works by activating AMP-activated protein kinase in liver cells to suppress gluconeogenesis. Common side effects include gastrointestinal disturbances such as nausea, diarrhea, and abdominal cramping, mitigated by low starting doses. Lactic acidosis is a rare but potentially fatal adverse reaction, particularly in patients with renal impairment or hepatic insufficiency. Metformin has shown cardiovascular protective benefits and is now investigated for potential anti-cancer and anti-aging properties.
+
+Document 2 - Lisinopril (Hypertension):
+Lisinopril is an angiotensin-converting enzyme inhibitor prescribed for hypertension, heart failure, and post-myocardial infarction cardiac remodeling. The drug blocks conversion of angiotensin I to angiotensin II, reducing vasoconstriction and aldosterone secretion to lower blood pressure. A persistent dry cough occurs in 10 to 15 percent of patients due to bradykinin accumulation in the pulmonary epithelium. Angioedema is a rare but serious adverse reaction requiring immediate discontinuation and emergency medical intervention. Lisinopril is contraindicated in pregnancy due to teratogenic effects on the developing fetal renal system.
+
+Document 3 - Amoxicillin (Bacterial Infections):
+Amoxicillin is a broad-spectrum beta-lactam antibiotic effective against gram-positive and gram-negative bacterial infections. The drug inhibits bacterial cell wall synthesis through irreversible binding to penicillin-binding proteins, leading to cell lysis. It is prescribed for respiratory tract infections, urinary tract infections, otitis media, and Helicobacter pylori eradication therapy. Allergic reactions ranging from mild rashes to severe anaphylaxis occur in 5 to 10 percent of penicillin-hypersensitive patients. Beta-lactamase resistance has led to combination formulations such as amoxicillin-clavulanate to extend clinical utility.
+
+Document 4 - Atorvastatin (Hyperlipidemia):
+Atorvastatin calcium is an HMG-CoA reductase inhibitor prescribed for LDL cholesterol reduction and atherosclerotic cardiovascular disease prevention. The drug competitively inhibits the rate-limiting enzyme in hepatic cholesterol biosynthesis, upregulating LDL receptor expression on hepatocytes. Myopathy and rhabdomyolysis are the most significant adverse effects, with risk increasing with CYP3A4 inhibitors or fibrates. Hepatotoxicity with elevated transaminases occurs in 1 to 3 percent of patients, requiring periodic liver function monitoring. The CARDS and ASCOT-LLA trials demonstrated significant cardiovascular event reductions in diabetic and hypertensive patients.
+
+Document 5 - Omeprazole (Gastric Acid Disorders):
+Omeprazole is a proton pump inhibitor that irreversibly blocks hydrogen-potassium ATPase in gastric parietal cells, reducing acid secretion by up to 95 percent. It is indicated for gastroesophageal reflux disease, peptic ulcer disease, Zollinger-Ellison syndrome, and Helicobacter pylori eradication. Long-term use increases risk of Clostridium difficile infection, hypomagnesemia, vitamin B12 deficiency, and osteoporotic fractures. Drug interactions are significant with clopidogrel, as omeprazole inhibits CYP2C19-mediated bioactivation of the antiplatelet prodrug. Current guidelines recommend the lowest effective dose for the shortest necessary duration.
+
+Document 6 - Sertraline (Depression and Anxiety):
+Sertraline is a selective serotonin reuptake inhibitor prescribed for major depressive disorder, anxiety, panic disorder, OCD, and PTSD. The drug selectively inhibits the presynaptic serotonin transporter, increasing serotonergic neurotransmission without significant norepinephrine or dopamine effects. Common adverse effects include nausea, insomnia, sexual dysfunction, and weight changes, with GI effects resolving within two weeks. Serotonin syndrome is a life-threatening condition occurring when combined with MAO inhibitors, triptans, or other serotonergic agents. An FDA black box warning advises monitoring for suicidal ideation in children and young adults during initial therapy.
+
+Document 7 - Insulin Glargine (Diabetes):
+Insulin glargine is a long-acting basal insulin analog providing steady, peakless insulin coverage over approximately 24 hours. The drug forms microprecipitates at physiological pH after subcutaneous injection, resulting in slow and predictable absorption. It is indicated for once-daily administration in type 1 diabetes and type 2 diabetes when oral agents fail to achieve glycemic targets. Hypoglycemia is the most common adverse effect, with nocturnal rates significantly lower than NPH insulin in clinical trials. Injection site lipodystrophy can occur with repeated administration to the same location, requiring rotation.
+
+Document 8 - Warfarin (Anticoagulation):
+Warfarin sodium is a vitamin K antagonist anticoagulant for venous thromboembolism prevention and stroke prevention in atrial fibrillation. The drug inhibits vitamin K epoxide reductase, depleting functional clotting factors II, VII, IX, and X over 3 to 5 days. The narrow therapeutic index requires regular INR monitoring with a target range of 2.0 to 3.0 for most indications. Numerous food and drug interactions complicate management, particularly dietary vitamin K and CYP2C9 inhibitors. Pharmacogenomic testing for CYP2C9 and VKORC1 polymorphisms can guide initial dosing to reduce bleeding risk.
+
+Document 9 - Albuterol (Asthma and COPD):
+Albuterol sulfate is a short-acting beta-2 agonist delivered by inhaler or nebulizer for acute bronchospasm relief in asthma and COPD. The drug binds beta-2 receptors on bronchial smooth muscle, activating adenylyl cyclase to promote rapid bronchodilation within 5 to 15 minutes. Tremor, tachycardia, and palpitations are common adverse effects due to residual beta-1 receptor stimulation. Excessive rescue inhaler use indicates inadequate asthma control and need for step-up therapy with inhaled corticosteroids. The transition from CFC to HFA propellants was mandated to protect the ozone layer under the Montreal Protocol.
+
+Document 10 - Levothyroxine (Hypothyroidism):
+Levothyroxine sodium is the standard treatment for primary hypothyroidism, Hashimoto thyroiditis, and post-thyroidectomy hormone supplementation. The prodrug undergoes peripheral deiodination to triiodothyronine, the active thyroid hormone regulating metabolic rate and development. Narrow therapeutic index and variable bioavailability necessitate consistent formulation selection and regular TSH monitoring. Absorption is impaired by calcium supplements, iron preparations, proton pump inhibitors, and soy foods, requiring morning fasting administration. Overreplacement causes iatrogenic thyrotoxicosis increasing risk of atrial fibrillation and osteoporosis in elderly patients.
+
+Document 11 - Clopidogrel (Antiplatelet Therapy):
+Clopidogrel is a thienopyridine antiplatelet agent for atherothrombotic event prevention in acute coronary syndromes and peripheral arterial disease. The prodrug requires hepatic bioactivation by CYP2C19 to generate its active metabolite that irreversibly binds the P2Y12 ADP receptor. CYP2C19 poor metabolizer status affects 2 to 15 percent of patients, resulting in diminished antiplatelet effect and stent thrombosis risk. Dual antiplatelet therapy with aspirin is standard for 6 to 12 months following coronary stent placement. The PLATO trial showed ticagrelor provided superior outcomes compared to clopidogrel in acute coronary syndrome.
+
+Document 12 - Prednisone (Inflammatory Conditions):
+Prednisone is a synthetic glucocorticoid for inflammatory, allergic, and autoimmune conditions including rheumatoid arthritis and lupus. The prodrug converts hepatically to prednisolone, which binds glucocorticoid receptors to modulate inflammatory gene transcription. Short-term effects include hyperglycemia, fluid retention, insomnia, mood disturbances, and weight gain. Chronic use produces adrenal suppression, osteoporosis, cataracts, immunosuppression, and Cushing syndrome. Abrupt discontinuation after prolonged therapy can precipitate adrenal crisis, requiring gradual dose tapering.
+
+Document 13 - Gabapentin (Neuropathic Pain):
+Gabapentin is an anticonvulsant primarily prescribed for neuropathic pain, postherpetic neuralgia, and diabetic peripheral neuropathy. The drug binds alpha-2-delta subunits of voltage-gated calcium channels, reducing excitatory neurotransmitter release and pain signaling. Common adverse effects include somnolence, dizziness, peripheral edema, and ataxia, which are dose-dependent. Gabapentin exhibits saturable absorption kinetics with decreasing bioavailability at higher doses, limiting effective single doses. Despite lacking traditional abuse potential, it is now Schedule V in several US states due to misuse patterns.
+
+Document 14 - Amlodipine (Hypertension and Angina):
+Amlodipine is a long-acting dihydropyridine calcium channel blocker for hypertension, chronic stable angina, and vasospastic angina. The drug inhibits L-type calcium channels in vascular smooth muscle, producing arterial vasodilation without significant cardiac conduction effects. Peripheral ankle edema is the most common dose-dependent adverse effect, occurring in up to 10 percent at 10mg doses. The ALLHAT trial showed amlodipine comparable to chlorthalidone and lisinopril for cardiovascular events and superior for stroke prevention. The 30 to 50 hour half-life allows once-daily dosing with consistent 24-hour blood pressure control.
+
+Document 15 - Azithromycin (Bacterial Infections):
+Azithromycin is a macrolide antibiotic with a 68-hour tissue half-life allowing short 3 to 5 day treatment courses for respiratory and soft tissue infections. The drug inhibits bacterial protein synthesis by binding the 50S ribosomal subunit, blocking peptidyl-tRNA translocation. Excellent intracellular penetration makes it effective against atypical pathogens including Mycoplasma, Chlamydia, and Legionella. QT interval prolongation increases torsades de pointes risk, especially with pre-existing cardiac conditions or other QT-prolonging drugs. The Z-Pack remains among the most dispensed antibiotics despite growing macrolide resistance concerns.
+
+Document 16 - Hydrocodone-Acetaminophen (Pain Management):
+Hydrocodone-acetaminophen is a combination opioid analgesic for moderate to moderately severe acute pain when non-opioid alternatives are insufficient. Hydrocodone binds mu-opioid receptors producing analgesia and respiratory depression, while acetaminophen provides synergistic antipyretic effects. The drug carries high potential for dependence and substance use disorder, prompting DEA Schedule II reclassification in 2014. Acetaminophen hepatotoxicity is the leading cause of acute liver failure in the US, with FDA-limited component dosing. Naloxone is the specific antidote for opioid overdose, reversing respiratory depression through mu-receptor antagonism.
+
+Document 17 - Monoclonal Antibody Therapy (Immunotherapy):
+Monoclonal antibodies are biologic drugs targeting specific molecular pathways in cancer, autoimmune disease, and inflammation with high precision. Checkpoint inhibitors pembrolizumab and nivolumab block PD-1 receptor signaling, unleashing T-cell responses against immune-evasive tumors. Trastuzumab targets HER2 receptor overexpressed in 20 percent of breast cancers, improving survival with chemotherapy. Infusion reactions including cytokine release syndrome and anaphylaxis require premedication protocols and monitoring. Biosimilar development has begun reducing costs, though immunogenicity and manufacturing complexity present unique challenges.
+
+Document 18 - Methotrexate (Autoimmune Disease and Cancer):
+Methotrexate is a folate antagonist used as a disease-modifying antirheumatic drug and chemotherapeutic agent in leukemia and solid tumors. At low rheumatology doses, anti-inflammatory effects occur through adenosine-mediated immunosuppression rather than antifolate cytotoxicity. Hepatic fibrosis and cirrhosis are serious long-term complications requiring liver monitoring and biopsy consideration at high cumulative doses. Bone marrow suppression causing pancytopenia is the most dangerous acute toxicity, amplified by renal impairment. Leucovorin rescue is administered after high-dose chemotherapy to prevent lethal toxicity to normal rapidly dividing cells.
+
+Document 19 - GLP-1 Receptor Agonists (Diabetes and Obesity):
+GLP-1 receptor agonists semaglutide and liraglutide have transformed type 2 diabetes treatment and gained FDA approval for chronic weight management. These drugs mimic incretin hormone GLP-1, stimulating glucose-dependent insulin secretion while suppressing glucagon and slowing gastric emptying. The SELECT trial showed semaglutide reduced major cardiovascular events by 20 percent in overweight patients with atherosclerotic disease. Nausea, vomiting, and diarrhea are the most common treatment-limiting side effects, improving with gradual dose escalation. Post-marketing signals for thyroid tumors, pancreatitis, and gallbladder disease prompted FDA boxed warnings and ongoing surveillance.
+
+Document 20 - CRISPR Gene Therapy (Genetic Medicine):
+CRISPR-Cas9 gene editing received its first FDA approval in December 2023 for sickle cell disease and transfusion-dependent beta-thalassemia treatment. The therapy harvests patient hematopoietic stem cells, uses CRISPR to disrupt the BCL11A gene enhancer, and reinfuses edited cells to reactivate fetal hemoglobin. Over 90 percent of treated patients achieved transfusion independence and elimination of vaso-occlusive crises for at least 12 months. Treatment requires myeloablative busulfan conditioning, exposing patients to neutropenic infections and infertility risks. Research is expanding CRISPR to hereditary transthyretin amyloidosis, Duchenne muscular dystrophy, and inherited blindness conditions.
+"
+
+/echo === Medical/Drug Rerank Comparison Script ===
+/echo Corpus: 20 five-sentence medical/pharmaceutical documents
+/echo Rerank Model A: ${rerank_model_a}
+/echo Rerank Model B: ${rerank_model_b}
+/echo Judge Model: ${judge_model}
+
+# =============================================================================
+# SECTION 3: SET DOCUMENT SOURCE FROM VARIABLE
+# =============================================================================
+
+/documents var=medical_corpus
+
+# =============================================================================
+# SECTION 4: RERANK WITH MODEL A - cohere_reranker
+# =============================================================================
+
+set cohere_q1 = "${output_dir}/cohere_q1_cardio.txt"
+set cohere_q2 = "${output_dir}/cohere_q2_antibiotics.txt"
+set cohere_q3 = "${output_dir}/cohere_q3_diabetes.txt"
+set cohere_q4 = "${output_dir}/cohere_q4_adverse.txt"
+set cohere_q5 = "${output_dir}/cohere_q5_immuno.txt"
+
+/model ${rerank_model_a}
+/echo --- Running Cohere Rerank Queries ---
+
+# Query 1: Cardiovascular drugs
+/rerank "cardiovascular medications for heart disease and blood pressure" top_n=5 split=paragraph items=1 return=summ
+/save ${cohere_q1}
+wait 1
+
+# Query 2: Antibiotics and infections
+/rerank "antibiotic treatment for bacterial infections and resistance" top_n=5 split=paragraph items=1 return=summ
+/save ${cohere_q2}
+wait 1
+
+# Query 3: Diabetes management
+/rerank "insulin and oral medications for diabetes blood sugar control" top_n=5 split=paragraph items=1 return=summ
+/save ${cohere_q3}
+wait 1
+
+# Query 4: Drug side effects and toxicity
+/rerank "serious adverse drug reactions hepatotoxicity and overdose" top_n=5 split=paragraph items=1 return=summ
+/save ${cohere_q4}
+wait 1
+
+# Query 5: Cutting-edge therapies
+/rerank "immunotherapy gene therapy and biologic drugs for cancer" top_n=5 split=paragraph items=1 return=summ
+/save ${cohere_q5}
+wait 1
+
+# Compile all Cohere results into one file via filebanks
+/filebank1 ${cohere_q1}
+/filebank2 ${cohere_q2}
+/filebank3 ${cohere_q3}
+/filebank4 ${cohere_q4}
+/filebank5 ${cohere_q5}
+
+/model ${judge_model}
+/multiline
+Compile the following 5 rerank result tables into a single document. Output them exactly as shown with query headers:
+
+=== Query 1: Cardiovascular Medications ===
+{filebank1}
+
+=== Query 2: Antibiotics ===
+{filebank2}
+
+=== Query 3: Diabetes Drugs ===
+{filebank3}
+
+=== Query 4: Adverse Reactions/Toxicity ===
+{filebank4}
+
+=== Query 5: Immunotherapy/Gene Therapy ===
+{filebank5}
+;;
+/multiline
+/save ${cohere_results}
+
+# =============================================================================
+# SECTION 5: RERANK WITH MODEL B - nvidia_reranker
+# =============================================================================
+
+set nvidia_q1 = "${output_dir}/nvidia_q1_cardio.txt"
+set nvidia_q2 = "${output_dir}/nvidia_q2_antibiotics.txt"
+set nvidia_q3 = "${output_dir}/nvidia_q3_diabetes.txt"
+set nvidia_q4 = "${output_dir}/nvidia_q4_adverse.txt"
+set nvidia_q5 = "${output_dir}/nvidia_q5_immuno.txt"
+
+/model ${rerank_model_b}
+/echo --- Running NVIDIA Rerank Queries ---
+
+/rerank "cardiovascular medications for heart disease and blood pressure" top_n=5 split=paragraph items=1 return=summ
+/save ${nvidia_q1}
+wait 1
+
+/rerank "antibiotic treatment for bacterial infections and resistance" top_n=5 split=paragraph items=1 return=summ
+/save ${nvidia_q2}
+wait 1
+
+/rerank "insulin and oral medications for diabetes blood sugar control" top_n=5 split=paragraph items=1 return=summ
+/save ${nvidia_q3}
+wait 1
+
+/rerank "serious adverse drug reactions hepatotoxicity and overdose" top_n=5 split=paragraph items=1 return=summ
+/save ${nvidia_q4}
+wait 1
+
+/rerank "immunotherapy gene therapy and biologic drugs for cancer" top_n=5 split=paragraph items=1 return=summ
+/save ${nvidia_q5}
+wait 1
+
+# Compile all NVIDIA results into one file via filebanks
+/filebank1 ${nvidia_q1}
+/filebank2 ${nvidia_q2}
+/filebank3 ${nvidia_q3}
+/filebank4 ${nvidia_q4}
+/filebank5 ${nvidia_q5}
+
+/model ${judge_model}
+/multiline
+Compile the following 5 rerank result tables into a single document. Output them exactly as shown with query headers:
+
+=== Query 1: Cardiovascular Medications ===
+{filebank1}
+
+=== Query 2: Antibiotics ===
+{filebank2}
+
+=== Query 3: Diabetes Drugs ===
+{filebank3}
+
+=== Query 4: Adverse Reactions/Toxicity ===
+{filebank4}
+
+=== Query 5: Immunotherapy/Gene Therapy ===
+{filebank5}
+;;
+/multiline
+/save ${nvidia_results}
+
+# =============================================================================
+# SECTION 6: LOAD COMPILED RESULTS AND JUDGE
+# =============================================================================
+
+/filebank1 ${cohere_results}
+/filebank2 ${nvidia_results}
+
+/model ${judge_model}
+/echo --- Running Mistral Judge Evaluation ---
+
+/multiline
+You are an expert evaluator of semantic search systems with deep pharmacology knowledge.
+Two reranking models scored the same 20 medical/drug documents against 5 queries.
+
+Queries: 1) cardiovascular meds 2) antibiotics 3) diabetes drugs 4) adverse reactions/toxicity 5) immunotherapy/gene therapy
+
+Ground Truth:
+Q1 Cardiovascular: Doc2 Lisinopril, Doc4 Atorvastatin, Doc14 Amlodipine PRIMARY; Doc8 Warfarin, Doc11 Clopidogrel SECONDARY
+Q2 Antibiotics: Doc3 Amoxicillin, Doc15 Azithromycin PRIMARY; Doc5 Omeprazole TERTIARY
+Q3 Diabetes: Doc1 Metformin, Doc7 Insulin Glargine, Doc19 GLP-1 Agonists PRIMARY
+Q4 Adverse Reactions: Doc16 Hydrocodone, Doc18 Methotrexate PRIMARY; Doc12 Prednisone, Doc4 Atorvastatin SECONDARY
+Q5 Immunotherapy: Doc17 Monoclonal Antibodies, Doc20 CRISPR PRIMARY; Doc18 Methotrexate SECONDARY
+
+=== MODEL A: Cohere Results (All 5 Queries) ===
+{filebank1}
+
+=== MODEL B: NVIDIA Results (All 5 Queries) ===
+{filebank2}
+
+Score each model per query on: Precision(1-10), Recall(1-10), Ordering(1-10), Score Spread(1-10), Domain Accuracy(1-10).
+Provide side-by-side tables, aggregate totals, final verdict, and recommendations for medical search applications.
+;;
+/multiline
+/save ${judge_report}
+
+# =============================================================================
+# SECTION 7: EXECUTIVE SUMMARY
+# =============================================================================
+
+/filebank3 ${judge_report}
+/clearfile
+/multiline
+Based on the judge evaluation below, provide a concise executive summary:
+
+{filebank3}
+
+Include: 1) Winner declaration 2) Aggregate scores 3) Best query type per model 4) One-paragraph recommendation for medical/pharmaceutical search
+;;
+/multiline
+/save ${final_verdict}
+
+/echo === Medical Comparison Complete ===
+/echo Results saved to ${output_dir}/

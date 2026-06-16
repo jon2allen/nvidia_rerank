@@ -1,0 +1,130 @@
+Here is the compiled document with all 5 rerank result tables, presented exactly as shown with their respective query headers:
+
+---
+
+=== Query 1: Banking/Credit ===
+==========================================================================================
+ EASYRERANK RESULTS FOR QUERY: "commercial banking net interest income credit risk and deposits"
+ Backend: REMOTE | Model: nvidia/llama-nemotron-rerank-vl-1b-v2:free | Source: var=financial_corpus
+==========================================================================================
+ Rank | Score | Source Reference & Snippet
+------+--------+----------------------------------------------------------------------------
+ 1 | 0.0015 | Variable Index: 1
+ | | "Document 2 - JPMorgan Chase (JPM): JPMorgan Chase reported net inco..."
+------+--------+----------------------------------------------------------------------------
+ 2 | 0.0011 | Variable Index: 14
+ | | "Document 15 - Bank of America (BAC): Bank of America reported net i..."
+------+--------+----------------------------------------------------------------------------
+ 3 | 0.0003 | Variable Index: 7
+ | | "Document 8 - Goldman Sachs Group (GS): Goldman Sachs reported net r..."
+------+--------+----------------------------------------------------------------------------
+ 4 | 0.0002 | Variable Index: 15
+ | | "Document 16 - Johnson and Johnson (JNJ): Johnson and Johnson report..."
+------+--------+----------------------------------------------------------------------------
+ 5 | 0.0002 | Variable Index: 4
+ | | "Document 5 - Berkshire Hathaway (BRK): Berkshire Hathaway reported ..."
+==========================================================================================
+Total results: 5
+==========================================================================================
+
+=== Query 2: AI/Cloud Computing ===
+==========================================================================================
+ EASYRERANK RESULTS FOR QUERY: "artificial intelligence cloud computing data center infrastructure"
+ Backend: REMOTE | Model: nvidia/llama-nemotron-rerank-vl-1b-v2:free | Source: var=financial_corpus
+==========================================================================================
+ Rank | Score | Source Reference & Snippet
+------+--------+----------------------------------------------------------------------------
+ 1 | 0.0056 | Variable Index: 5
+ | | "Document 6 - NVIDIA Corporation (NVDA): NVIDIA reported data center..."
+------+--------+----------------------------------------------------------------------------
+ 2 | 0.0027 | Variable Index: 6
+ | | "Document 7 - Amazon.com Inc (AMZN): Amazon generated 638 billion do..."
+------+--------+----------------------------------------------------------------------------
+ 3 | 0.0024 | Variable Index: 16
+ | | "Document 17 - Meta Platforms Inc (META): Meta Platforms generated 1..."
+------+--------+----------------------------------------------------------------------------
+ 4 | 0.0019 | Variable Index: 3
+ | | "Document 4 - Microsoft Corporation (MSFT): Microsoft reported fisca..."
+------+--------+----------------------------------------------------------------------------
+ 5 | 0.0012 | Variable Index: 0
+ | | "Document 1 - Apple Inc (AAPL): Apple Inc reported Q4 2025 revenue o..."
+==========================================================================================
+Total results: 5
+==========================================================================================
+
+=== Query 3: Pharma/Drug Pipeline ===
+==========================================================================================
+ EASYRERANK RESULTS FOR QUERY: "pharmaceutical drug development clinical trials FDA approval pipeline"
+ Backend: REMOTE | Model: nvidia/llama-nemotron-rerank-vl-1b-v2:free | Source: var=financial_corpus
+==========================================================================================
+ Rank | Score | Source Reference & Snippet
+------+--------+----------------------------------------------------------------------------
+ 1 | 0.0044 | Variable Index: 19
+ | | "Document 20 - Eli Lilly and Company (LLY): Eli Lilly achieved a mar..."
+------+--------+----------------------------------------------------------------------------
+ 2 | 0.0014 | Variable Index: 11
+ | | "Document 12 - Pfizer Inc (PFE): Pfizer reported 2025 revenue of 61 ..."
+------+--------+----------------------------------------------------------------------------
+ 3 | 0.0013 | Variable Index: 15
+ | | "Document 16 - Johnson and Johnson (JNJ): Johnson and Johnson report..."
+------+--------+----------------------------------------------------------------------------
+ 4 | 0.0005 | Variable Index: 8
+ | | "Document 9 - UnitedHealth Group (UNH): UnitedHealth Group generated..."
+------+--------+----------------------------------------------------------------------------
+ 5 | 0.0004 | Variable Index: 1
+ | | "Document 2 - JPMorgan Chase (JPM): JPMorgan Chase reported net inco..."
+==========================================================================================
+Total results: 5
+==========================================================================================
+
+=== Query 4: Oil/Energy ===
+==========================================================================================
+ EASYRERANK RESULTS FOR QUERY: "oil production refining fossil fuel energy exploration and drilling"
+ Backend: REMOTE | Model: nvidia/llama-nemotron-rerank-vl-1b-v2:free | Source: var=financial_corpus
+==========================================================================================
+ Rank | Score | Source Reference & Snippet
+------+--------+----------------------------------------------------------------------------
+ 1 | 0.0050 | Variable Index: 9
+ | | "Document 10 - Exxon Mobil Corporation (XOM): Exxon Mobil reported 2..."
+------+--------+----------------------------------------------------------------------------
+ 2 | 0.0024 | Variable Index: 17
+ | | "Document 18 - Chevron Corporation (CVX): Chevron reported 2025 net ..."
+------+--------+----------------------------------------------------------------------------
+ 3 | 0.0002 | Variable Index: 4
+ | | "Document 5 - Berkshire Hathaway (BRK): Berkshire Hathaway reported ..."
+------+--------+----------------------------------------------------------------------------
+ 4 | 0.0002 | Variable Index: 18
+ | | "Document 19 - Mastercard Inc (MA): Mastercard reported 2025 net rev..."
+------+--------+----------------------------------------------------------------------------
+ 5 | 0.0002 | Variable Index: 1
+ | | "Document 2 - JPMorgan Chase (JPM): JPMorgan Chase reported net inco..."
+==========================================================================================
+Total results: 5
+==========================================================================================
+
+=== Query 5: Payments/Fintech ===
+==========================================================================================
+ EASYRERANK RESULTS FOR QUERY: "payment processing credit card transaction volume interchange fees"
+ Backend: REMOTE | Model: nvidia/llama-nemotron-rerank-vl-1b-v2:free | Source: var=financial_corpus
+==========================================================================================
+ Rank | Score | Source Reference & Snippet
+------+--------+----------------------------------------------------------------------------
+ 1 | 0.0063 | Variable Index: 12
+ | | "Document 13 - Visa Inc (V): Visa processed 16.3 trillion dollars in..."
+------+--------+----------------------------------------------------------------------------
+ 2 | 0.0056 | Variable Index: 18
+ | | "Document 19 - Mastercard Inc (MA): Mastercard reported 2025 net rev..."
+------+--------+----------------------------------------------------------------------------
+ 3 | 0.0004 | Variable Index: 14
+ | | "Document 15 - Bank of America (BAC): Bank of America reported net i..."
+------+--------+----------------------------------------------------------------------------
+ 4 | 0.0004 | Variable Index: 1
+ | | "Document 2 - JPMorgan Chase (JPM): JPMorgan Chase reported net inco..."
+------+--------+----------------------------------------------------------------------------
+ 5 | 0.0003 | Variable Index: 13
+ | | "Document 14 - Procter and Gamble Company (PG): Procter and Gamble r..."
+==========================================================================================
+Total results: 5
+==========================================================================================
+
+---

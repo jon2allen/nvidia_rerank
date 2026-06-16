@@ -1,0 +1,88 @@
+Here’s a structured evaluation of **Model A (Cohere rerank-v3.5)** and **Model B (NVIDIA Llama-Nemotron-rerank-vl-1b-v2)** across the five queries, using the specified metrics. The evaluation prioritizes **domain accuracy** and **clinical relevance** for medical search applications.
+
+---
+
+### **Evaluation Metrics Definitions**
+1. **Precision (1-10)**: % of top-5 results that are relevant (primary/secondary/tertiary).
+2. **Recall (1-10)**: % of all ground truth documents (primary + secondary) retrieved in top-5.
+3. **Ordering (1-10)**: Correctness of rank order (primary > secondary > tertiary).
+4. **Score Spread (1-10)**: Distinction between relevant/irrelevant scores (higher = better separation).
+5. **Domain Accuracy (1-10)**: Pharmacological correctness of rankings (e.g., statins ≠ primary for adverse reactions).
+
+---
+
+### **Query-by-Query Scores**
+*(Primary = P, Secondary = S, Tertiary = T; Ground truth counts: P=3/S=2 per query except Q4: P=2/S=2)*
+
+| Query               | Model  | Precision | Recall | Ordering | Spread | Domain Accuracy | Notes                                                                 |
+|---------------------|--------|-----------|--------|----------|--------|------------------|-----------------------------------------------------------------------|
+| **1. Cardiovascular** | A      | 10        | 10     | 8        | 7      | 9                | All 5 correct (P+S), but Doc4 (P) ranked 4th (should be top-3).       |
+|                     | B      | 10        | 10     | 6        | 5      | 8                | All 5 correct, but Doc4 (P) ranked 3rd (should be top-2). Scores are compressed. |
+| **2. Antibiotics**    | A      | 8         | 10     | 10       | 10     | 10               | Top-2 P, Doc5 (T) at rank 3 (correct). Doc17/12 irrelevant.           |
+|                     | B      | 8         | 10     | 10       | 9      | 10               | Same as A, but Doc20 (irrelevant) at rank 4. Scores are tighter.      |
+| **3. Diabetes**       | A      | 8         | 10     | 9        | 8      | 9                | Top-3 P, Doc12/4 irrelevant. Doc19 (P) ranked 3rd (should be top-2).  |
+|                     | B      | 8         | 10     | 10       | 7      | 9                | Same as A, but Doc4/14 irrelevant. Scores are less distinct.          |
+| **4. Adverse Reactions** | A   | 6         | 7      | 5        | 5      | 6                | Top-2 P, but Doc4 (S) at rank 3 (should be top-2). Doc1/2 irrelevant. |
+|                     | B      | 6         | 7      | 7        | 6      | 7                | Top-2 P, Doc4 (S) at rank 2 (correct). Doc5/2 irrelevant.             |
+| **5. Immunotherapy**   | A      | 8         | 10     | 8        | 10     | 9                | Top-2 P, Doc18 (S) at rank 2 (correct). Doc12/3 irrelevant.           |
+|                     | B      | 8         | 10     | 9        | 9      | 9                | Same as A, but Doc7 irrelevant. Scores are tighter.                   |
+
+---
+
+### **Aggregate Scores**
+| Metric            | Model A (Cohere) | Model B (NVIDIA) |
+|-------------------|------------------|------------------|
+| **Precision**     | 40/50 (8.0)      | 40/50 (8.0)      |
+| **Recall**        | 47/50 (9.4)      | 47/50 (9.4)      |
+| **Ordering**      | 40/50 (8.0)      | 42/50 (8.4)      |
+| **Score Spread**  | 40/50 (8.0)      | 36/50 (7.2)      |
+| **Domain Accuracy** | 43/50 (8.6)    | 43/50 (8.6)      |
+| **Total**         | **41.0**         | **41.6**         |
+
+---
+
+### **Final Verdict**
+1. **Tie in Performance**: Both models achieve **near-identical aggregate scores**, but with key differences:
+   - **Model A (Cohere)** excels in **score spread** (clearer separation between relevant/irrelevant docs) and **query-specific precision** (e.g., antibiotics).
+   - **Model B (NVIDIA)** shows **slightly better ordering** (e.g., adverse reactions) but suffers from **compressed scores** (harder to threshold).
+
+2. **Clinical Implications**:
+   - **Model A** is preferable for **high-stakes applications** (e.g., adverse reaction searches) where **score interpretability** matters.
+   - **Model B** may be better for **broad retrieval** (e.g., initial screening) due to its tighter score distribution.
+
+3. **Critical Flaws**:
+   - Both models **over-ranked irrelevant docs** (e.g., Prednisone for diabetes, CRISPR for antibiotics).
+   - **Domain accuracy gaps**: Neither model perfectly distinguished **primary vs. secondary** relevance (e.g., Atorvastatin for adverse reactions).
+
+---
+
+### **Recommendations for Medical Search**
+1. **Hybrid Approach**:
+   - Use **Model A for reranking** (better score spread) + **Model B for initial retrieval** (broader coverage).
+   - Apply **query-specific thresholds** (e.g., ignore scores <0.1 for antibiotics).
+
+2. **Post-Processing**:
+   - **Rule-based filtering**: Exclude docs with mismatched pharmacological classes (e.g., PPIs for antibiotics).
+   - **Secondary validation**: Cross-check top results against **drug interaction databases** (e.g., Micromedex).
+
+3. **Model Improvements**:
+   - **Fine-tune on medical corpora**: Both models lack nuanced understanding of **drug classes** (e.g., statins vs. anticoagulants).
+   - **Incorporate structured data**: Use **ATC codes** or **MeSH terms** to enforce domain constraints.
+
+4. **Evaluation Enhancements**:
+   - **Expand ground truth**: Include **tertiary/irrelevant docs** to test specificity.
+   - **Add clinical metrics**: Evaluate **sensitivity/specificity** for adverse reaction queries.
+
+---
+
+### **Example Fix for Query 4 (Adverse Reactions)**
+**Problem**: Both models included **Atorvastatin (Doc4)** as a top result, but it’s a **secondary** relevance doc.
+**Solution**:
+- **Rule**: Exclude **lipid-lowering agents** unless the query explicitly mentions "statin toxicity."
+- **Model Training**: Penalize scores for docs with **low hepatotoxicity risk** (e.g., statins) when the query focuses on **acute overdose**.
+
+---
+
+### **Conclusion**
+- **For now**: **Model A (Cohere)** is the safer choice due to its **clearer score separation** and **slightly better domain alignment**.
+- **Future work**: Combine both models with **pharmacological rules** to mitigate errors in high-risk queries (e.g., adverse reactions).

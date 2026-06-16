@@ -1,0 +1,23 @@
+==========================================================================================
+ EASYRERANK RESULTS FOR QUERY: "cardiovascular medications for heart disease and blood pressure"
+ Backend: REMOTE | Model: cohere/rerank-v3.5 | Source: var=medical_corpus
+==========================================================================================
+ Rank |  Score | Source Reference & Snippet
+------+--------+----------------------------------------------------------------------------
+   1  | 0.4853 | Variable Index: 1
+      |        | "Document 2 - Lisinopril (Hypertension): Lisinopril is an angiotensi..."
+------+--------+----------------------------------------------------------------------------
+   2  | 0.4209 | Variable Index: 13
+      |        | "Document 14 - Amlodipine (Hypertension and Angina): Amlodipine is a..."
+------+--------+----------------------------------------------------------------------------
+   3  | 0.3737 | Variable Index: 10
+      |        | "Document 11 - Clopidogrel (Antiplatelet Therapy): Clopidogrel is a ..."
+------+--------+----------------------------------------------------------------------------
+   4  | 0.3638 | Variable Index: 3
+      |        | "Document 4 - Atorvastatin (Hyperlipidemia): Atorvastatin calcium is..."
+------+--------+----------------------------------------------------------------------------
+   5  | 0.3260 | Variable Index: 7
+      |        | "Document 8 - Warfarin (Anticoagulation): Warfarin sodium is a vitam..."
+==========================================================================================
+Total results: 5
+==========================================================================================

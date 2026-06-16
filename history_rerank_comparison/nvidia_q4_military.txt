@@ -1,0 +1,23 @@
+==========================================================================================
+ EASYRERANK RESULTS FOR QUERY: "major military battles and wars that changed world history"
+ Backend: REMOTE | Model: nvidia/llama-nemotron-rerank-vl-1b-v2:free | Source: var=history_corpus
+==========================================================================================
+ Rank |  Score | Source Reference & Snippet
+------+--------+----------------------------------------------------------------------------
+   1  | 0.0050 | Variable Index: 17
+      |        | "Document 18 - World War II (1939-1945): Nazi Germany's invasion of ..."
+------+--------+----------------------------------------------------------------------------
+   2  | 0.0028 | Variable Index: 14
+      |        | "Document 15 - World War I (1914-1918): The assassination of Archduk..."
+------+--------+----------------------------------------------------------------------------
+   3  | 0.0026 | Variable Index: 12
+      |        | "Document 13 - The American Civil War (1861-1865): The American Civi..."
+------+--------+----------------------------------------------------------------------------
+   4  | 0.0022 | Variable Index: 18
+      |        | "Document 19 - The Cold War (1947-1991): The Cold War divided the wo..."
+------+--------+----------------------------------------------------------------------------
+   5  | 0.0018 | Variable Index: 7
+      |        | "Document 8 - The American Revolution (1775-1783): Tensions between ..."
+==========================================================================================
+Total results: 5
+==========================================================================================

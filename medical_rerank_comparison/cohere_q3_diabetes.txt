@@ -1,0 +1,23 @@
+==========================================================================================
+ EASYRERANK RESULTS FOR QUERY: "insulin and oral medications for diabetes blood sugar control"
+ Backend: REMOTE | Model: cohere/rerank-v3.5 | Source: var=medical_corpus
+==========================================================================================
+ Rank |  Score | Source Reference & Snippet
+------+--------+----------------------------------------------------------------------------
+   1  | 0.5423 | Variable Index: 6
+      |        | "Document 7 - Insulin Glargine (Diabetes): Insulin glargine is a lon..."
+------+--------+----------------------------------------------------------------------------
+   2  | 0.4446 | Variable Index: 0
+      |        | "Document 1 - Metformin (Type 2 Diabetes): Metformin hydrochloride i..."
+------+--------+----------------------------------------------------------------------------
+   3  | 0.2544 | Variable Index: 18
+      |        | "Document 19 - GLP-1 Receptor Agonists (Diabetes and Obesity): GLP-1..."
+------+--------+----------------------------------------------------------------------------
+   4  | 0.1636 | Variable Index: 11
+      |        | "Document 12 - Prednisone (Inflammatory Conditions): Prednisone is a..."
+------+--------+----------------------------------------------------------------------------
+   5  | 0.1459 | Variable Index: 3
+      |        | "Document 4 - Atorvastatin (Hyperlipidemia): Atorvastatin calcium is..."
+==========================================================================================
+Total results: 5
+==========================================================================================

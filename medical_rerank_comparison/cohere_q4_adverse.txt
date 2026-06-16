@@ -1,0 +1,23 @@
+==========================================================================================
+ EASYRERANK RESULTS FOR QUERY: "serious adverse drug reactions hepatotoxicity and overdose"
+ Backend: REMOTE | Model: cohere/rerank-v3.5 | Source: var=medical_corpus
+==========================================================================================
+ Rank |  Score | Source Reference & Snippet
+------+--------+----------------------------------------------------------------------------
+   1  | 0.3098 | Variable Index: 15
+      |        | "Document 16 - Hydrocodone-Acetaminophen (Pain Management): Hydrocod..."
+------+--------+----------------------------------------------------------------------------
+   2  | 0.2767 | Variable Index: 17
+      |        | "Document 18 - Methotrexate (Autoimmune Disease and Cancer): Methotr..."
+------+--------+----------------------------------------------------------------------------
+   3  | 0.2591 | Variable Index: 3
+      |        | "Document 4 - Atorvastatin (Hyperlipidemia): Atorvastatin calcium is..."
+------+--------+----------------------------------------------------------------------------
+   4  | 0.2081 | Variable Index: 0
+      |        | "Document 1 - Metformin (Type 2 Diabetes): Metformin hydrochloride i..."
+------+--------+----------------------------------------------------------------------------
+   5  | 0.1579 | Variable Index: 1
+      |        | "Document 2 - Lisinopril (Hypertension): Lisinopril is an angiotensi..."
+==========================================================================================
+Total results: 5
+==========================================================================================

@@ -1,0 +1,23 @@
+==========================================================================================
+ EASYRERANK RESULTS FOR QUERY: "civil rights movements and abolition of slavery"
+ Backend: REMOTE | Model: nvidia/llama-nemotron-rerank-vl-1b-v2:free | Source: var=history_corpus
+==========================================================================================
+ Rank |  Score | Source Reference & Snippet
+------+--------+----------------------------------------------------------------------------
+   1  | 0.0061 | Variable Index: 10
+      |        | "Document 11 - The Abolition of the Transatlantic Slave Trade (1807)..."
+------+--------+----------------------------------------------------------------------------
+   2  | 0.0050 | Variable Index: 19
+      |        | "Document 20 - The Civil Rights Movement (1954-1968): The United Sta..."
+------+--------+----------------------------------------------------------------------------
+   3  | 0.0011 | Variable Index: 12
+      |        | "Document 13 - The American Civil War (1861-1865): The American Civi..."
+------+--------+----------------------------------------------------------------------------
+   4  | 0.0008 | Variable Index: 9
+      |        | "Document 10 - The Industrial Revolution (1760-1840): The Industrial..."
+------+--------+----------------------------------------------------------------------------
+   5  | 0.0008 | Variable Index: 8
+      |        | "Document 9 - The French Revolution (1789-1799): The storming of the..."
+==========================================================================================
+Total results: 5
+==========================================================================================

@@ -1,0 +1,23 @@
+==========================================================================================
+ EASYRERANK RESULTS FOR QUERY: "immunotherapy gene therapy and biologic drugs for cancer"
+ Backend: REMOTE | Model: nvidia/llama-nemotron-rerank-vl-1b-v2:free | Source: var=medical_corpus
+==========================================================================================
+ Rank |  Score | Source Reference & Snippet
+------+--------+----------------------------------------------------------------------------
+   1  | 0.1229 | Variable Index: 16
+      |        | "Document 17 - Monoclonal Antibody Therapy (Immunotherapy): Monoclon..."
+------+--------+----------------------------------------------------------------------------
+   2  | 0.0016 | Variable Index: 19
+      |        | "Document 20 - CRISPR Gene Therapy (Genetic Medicine): CRISPR-Cas9 g..."
+------+--------+----------------------------------------------------------------------------
+   3  | 0.0010 | Variable Index: 17
+      |        | "Document 18 - Methotrexate (Autoimmune Disease and Cancer): Methotr..."
+------+--------+----------------------------------------------------------------------------
+   4  | 0.0005 | Variable Index: 11
+      |        | "Document 12 - Prednisone (Inflammatory Conditions): Prednisone is a..."
+------+--------+----------------------------------------------------------------------------
+   5  | 0.0003 | Variable Index: 6
+      |        | "Document 7 - Insulin Glargine (Diabetes): Insulin glargine is a lon..."
+==========================================================================================
+Total results: 5
+==========================================================================================

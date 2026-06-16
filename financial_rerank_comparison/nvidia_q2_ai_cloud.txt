@@ -1,0 +1,23 @@
+==========================================================================================
+ EASYRERANK RESULTS FOR QUERY: "artificial intelligence cloud computing data center infrastructure"
+ Backend: REMOTE | Model: nvidia/llama-nemotron-rerank-vl-1b-v2:free | Source: var=financial_corpus
+==========================================================================================
+ Rank |  Score | Source Reference & Snippet
+------+--------+----------------------------------------------------------------------------
+   1  | 0.0056 | Variable Index: 5
+      |        | "Document 6 - NVIDIA Corporation (NVDA): NVIDIA reported data center..."
+------+--------+----------------------------------------------------------------------------
+   2  | 0.0027 | Variable Index: 6
+      |        | "Document 7 - Amazon.com Inc (AMZN): Amazon generated 638 billion do..."
+------+--------+----------------------------------------------------------------------------
+   3  | 0.0024 | Variable Index: 16
+      |        | "Document 17 - Meta Platforms Inc (META): Meta Platforms generated 1..."
+------+--------+----------------------------------------------------------------------------
+   4  | 0.0019 | Variable Index: 3
+      |        | "Document 4 - Microsoft Corporation (MSFT): Microsoft reported fisca..."
+------+--------+----------------------------------------------------------------------------
+   5  | 0.0012 | Variable Index: 0
+      |        | "Document 1 - Apple Inc (AAPL): Apple Inc reported Q4 2025 revenue o..."
+==========================================================================================
+Total results: 5
+==========================================================================================

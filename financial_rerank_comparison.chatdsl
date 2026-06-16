@@ -1,0 +1,277 @@
+# Financial/Company Rerank Comparison Script
+# Compares cohere_reranker vs nvidia_reranker on 20 company/financial documents
+# Uses mistral_1 as judge to evaluate scoring quality
+
+# =============================================================================
+# SECTION 1: CONFIGURATION
+# =============================================================================
+
+set rerank_model_a = "cohere_reranker"
+set rerank_model_b = "nvidia_reranker"
+set judge_model = "mistral_1"
+set output_dir = "financial_rerank_comparison"
+set cohere_results = "${output_dir}/cohere_rerank_results.txt"
+set nvidia_results = "${output_dir}/nvidia_rerank_results.txt"
+set judge_report = "${output_dir}/judge_evaluation.txt"
+set final_verdict = "${output_dir}/final_verdict.txt"
+
+# =============================================================================
+# SECTION 2: FINANCIAL/COMPANY DOCUMENT CORPUS (20 x 5-sentence documents)
+# =============================================================================
+
+set financial_corpus = "
+Document 1 - Apple Inc (AAPL):
+Apple Inc reported Q4 2025 revenue of 124.3 billion dollars driven by record iPhone 16 Pro sales and an expanding services segment that generated 25.6 billion in quarterly revenue. The company maintains a gross margin of 46.2 percent reflecting its premium pricing power and efficient supply chain managed through partnerships with Foxconn and TSMC. Apple holds 162 billion dollars in cash and marketable securities while returning over 100 billion annually to shareholders through dividends and share buyback programs. The Vision Pro headset platform has gained traction in enterprise applications with over 3000 spatial computing apps available on the platform. CEO Tim Cook announced a 10 billion dollar investment in AI infrastructure including on-device machine learning capabilities across the entire product lineup.
+
+Document 2 - JPMorgan Chase (JPM):
+JPMorgan Chase reported net income of 14.2 billion dollars in Q3 2025 with return on tangible common equity of 22 percent, maintaining its position as the largest US bank by total assets exceeding 4 trillion dollars. Net interest income reached 23.4 billion dollars as the bank benefited from the elevated interest rate environment while managing credit risk across its consumer and commercial lending portfolios. The investment banking division generated 2.8 billion in advisory and underwriting fees as capital markets activity recovered from the 2023-2024 slowdown. CEO Jamie Dimon warned of geopolitical risks including trade tensions and fiscal deficits that could impact global economic stability and banking sector profitability. The bank's CET1 capital ratio of 15.3 percent significantly exceeds regulatory minimums, providing a substantial buffer against potential credit losses.
+
+Document 3 - Tesla Inc (TSLA):
+Tesla delivered 1.82 million vehicles globally in 2025 led by the refreshed Model Y and the Cybertruck which achieved production rates of 2500 units per week at Giga Texas. The company's automotive gross margin compressed to 17.8 percent from 25 percent two years earlier due to aggressive price cuts aimed at maintaining volume growth against Chinese EV competitors. Tesla Energy deployed 14.7 gigawatt-hours of battery storage in 2025 with Megapack revenue growing 92 percent year-over-year to become a significant earnings contributor. Full Self-Driving supervised autonomous driving technology reached version 13.2 with over 2 billion miles of real-world data collected across the fleet. CEO Elon Musk projected that the robotaxi network and Optimus humanoid robot would eventually generate more revenue than the vehicle business combined.
+
+Document 4 - Microsoft Corporation (MSFT):
+Microsoft reported fiscal year 2025 revenue of 264 billion dollars with Azure cloud services growing 31 percent year-over-year and AI-related Azure consumption contributing 13 percentage points of that growth. The Copilot AI assistant generated 14 billion dollars in annual recurring revenue across Microsoft 365, GitHub, Dynamics, and Security product lines within 18 months of launch. The 69 billion dollar acquisition of Activision Blizzard transformed the gaming division into the third-largest gaming company globally by revenue. LinkedIn surpassed 1.1 billion members and generated 18 billion dollars in annual revenue through premium subscriptions, advertising, and talent solutions. Operating margins expanded to 45 percent as AI infrastructure investments began yielding returns through higher-value workload migration to Azure.
+
+Document 5 - Berkshire Hathaway (BRK):
+Berkshire Hathaway reported record operating earnings of 11.6 billion dollars in Q3 2025 driven by strong underwriting results at GEICO and Berkshire Hathaway Reinsurance Group. The company accumulated a record cash position of 325 billion dollars in Treasury bills as Warren Buffett found few attractively valued acquisition targets in the current market environment. The equity portfolio valued at approximately 290 billion dollars remained concentrated in Apple, Bank of America, Coca-Cola, American Express, and Chevron. Berkshire's railroad subsidiary BNSF generated 5.8 billion in operating earnings despite volume pressures from reduced intermodal freight activity. At age 95, Buffett confirmed that vice chairman Greg Abel would assume the CEO role and maintain the decentralized management philosophy that defines Berkshire's operating culture.
+
+Document 6 - NVIDIA Corporation (NVDA):
+NVIDIA reported data center revenue of 30.8 billion dollars in Q3 fiscal 2026 representing 112 percent year-over-year growth fueled by insatiable demand for H200 and Blackwell GPU architectures for AI training and inference. The company commands an estimated 80 to 90 percent market share in AI accelerator chips with hyperscale customers including Microsoft, Google, Amazon, and Meta collectively ordering billions of dollars in GPU infrastructure. Gross margins reached 75 percent on data center products reflecting NVIDIAs monopolistic pricing power in the AI hardware ecosystem. The CUDA software platform and associated developer ecosystem of 5 million programmers creates formidable switching costs that protect market position against AMD and custom silicon competitors. CEO Jensen Huang outlined a vision for sovereign AI infrastructure with nations building domestic computing capacity using NVIDIA platforms for economic competitiveness.
+
+Document 7 - Amazon.com Inc (AMZN):
+Amazon generated 638 billion dollars in total revenue for 2025 with AWS cloud computing contributing 110 billion and growing 19 percent driven by enterprise AI workload migration. The company achieved its highest-ever operating margins of 11.2 percent through supply chain optimization, robotics deployment in fulfillment centers, and disciplined cost management across retail operations. Prime membership exceeded 220 million subscribers globally providing a recurring revenue base that funds content creation, same-day delivery expansion, and healthcare services. Amazon Pharmacy and One Medical grew prescription volume by 45 percent as the company leveraged logistics infrastructure to disrupt traditional pharmaceutical distribution. CEO Andy Jassy invested 75 billion dollars in capital expenditures primarily in AWS data centers with custom Trainium and Graviton chips reducing dependence on NVIDIA hardware.
+
+Document 8 - Goldman Sachs Group (GS):
+Goldman Sachs reported net revenues of 13.9 billion dollars in Q3 2025 with the Global Banking and Markets division generating 8.7 billion as trading activity surged amid market volatility. The asset and wealth management division accumulated 3.1 trillion dollars in total assets under supervision with management fees providing increasingly stable recurring revenue. Goldman exited its consumer banking venture Marcus, recording 4 billion in cumulative losses and refocusing exclusively on institutional clients and ultra-high-net-worth wealth management. The investment banking backlog reached its highest level in three years as corporate clients prepared for a wave of M&A activity and IPOs in the technology sector. CEO David Solomon emphasized AI integration across trading, risk management, and client advisory functions with over 1000 engineers dedicated to machine learning applications.
+
+Document 9 - UnitedHealth Group (UNH):
+UnitedHealth Group generated 400 billion dollars in annual revenue for 2025, making it the largest healthcare company in the United States by revenue with operations spanning insurance, pharmacy benefits, and care delivery. Optum Health employed over 90000 physicians and served 104 million patients through clinics, surgical centers, and home health services, vertically integrating care delivery with insurance coverage. The company faced regulatory scrutiny from the DOJ and FTC over its dominant market position and potential conflicts of interest between its insurance underwriting and healthcare delivery operations. UnitedHealthcare processed medical claims for 52 million members while implementing AI-powered prior authorization systems that drew criticism from physicians and patient advocacy groups. Pharmacy benefit manager OptumRx negotiated drug pricing across 145 million consumers, wielding enormous bargaining power over pharmaceutical manufacturers.
+
+Document 10 - Exxon Mobil Corporation (XOM):
+Exxon Mobil reported 2025 earnings of 36 billion dollars as integrated operations across upstream exploration, refining, and chemical manufacturing generated strong cash flows despite moderating crude oil prices. The 60 billion dollar acquisition of Pioneer Natural Resources transformed Exxon into the largest Permian Basin producer with output exceeding 1.3 million barrels of oil equivalent per day from West Texas operations alone. Capital expenditure of 28 billion dollars focused on high-return upstream projects in Guyana where the Stabroek block produced over 650000 barrels daily from multiple FPSO vessels. The company maintained its status as a Dividend Aristocrat with 42 consecutive years of dividend increases and a current yield of 3.4 percent attractive to income-focused investors. CEO Darren Woods committed 20 billion through 2027 to carbon capture and storage projects while defending continued fossil fuel investment as essential to global energy security.
+
+Document 11 - Alphabet Inc (GOOGL):
+Alphabet reported 2025 revenue of 365 billion dollars with Google Search advertising contributing 198 billion despite increasing competition from AI-powered search alternatives and social media platforms. Google Cloud crossed the 45 billion dollar annual revenue run rate with operating margins reaching 10 percent for the first time as enterprise AI adoption accelerated. YouTube generated 42 billion in advertising revenue and 15 billion from YouTube Premium and YouTube TV subscriptions combined. The Gemini AI model family powered products across Search, Workspace, Cloud, and Android with over 2 billion monthly active users interacting with AI-enhanced features. Waymo autonomous vehicles completed over 250000 paid rides per week across San Francisco, Phoenix, Los Angeles, and Austin, establishing Alphabet as the leader in commercial self-driving transportation.
+
+Document 12 - Pfizer Inc (PFE):
+Pfizer reported 2025 revenue of 61 billion dollars as the company navigated the post-pandemic decline in COVID-19 vaccine and Paxlovid antiviral sales that had peaked at 100 billion in 2022. The 43 billion dollar acquisition of Seagen brought a portfolio of antibody-drug conjugate oncology therapies that generated 4.2 billion in first-year revenue with blockbuster potential in breast and bladder cancer. Research pipeline productivity improved with 19 assets in Phase 3 clinical trials spanning oncology, immunology, cardiology, and metabolic disease therapeutic areas. The company maintained a dividend yield of 5.8 percent despite revenue declines, funded by cost restructuring that eliminated 4 billion in annual expenses through workforce reductions and facility consolidation. CEO Albert Bourla emphasized that mRNA technology platform investments would yield next-generation vaccines for influenza, RSV, and combination respiratory products.
+
+Document 13 - Visa Inc (V):
+Visa processed 16.3 trillion dollars in total payment volume during fiscal year 2025 across 4.5 billion credentials issued through its global network spanning over 200 countries and territories. Net revenue reached 36 billion dollars with operating margins of 67 percent reflecting the asset-light network model that requires minimal capital expenditure relative to transaction volume growth. Cross-border transaction volume grew 18 percent as international travel recovered and e-commerce expanded globally, commanding premium interchange rates on foreign currency transactions. Visa Direct real-time push payment platform processed 10 billion transactions enabling person-to-person transfers, gig economy payouts, and insurance claim disbursements. The company faced regulatory challenges from the DOJ antitrust lawsuit alleging monopolistic practices in the US debit card market and proposed Credit Card Competition Act legislation.
+
+Document 14 - Procter and Gamble Company (PG):
+Procter and Gamble reported fiscal 2025 net sales of 84 billion dollars with organic revenue growth of 4 percent driven by pricing power across its portfolio of consumer staple brands. The company manages 22 billion-dollar brands including Tide, Pampers, Gillette, Oral-B, and SK-II spanning fabric care, baby care, grooming, health care, and beauty segments. Gross margin expansion of 200 basis points to 52 percent reflected favorable commodity cost trends, productivity improvements, and premiumization strategies shifting consumers to higher-margin product tiers. PG returned 16 billion dollars to shareholders through dividends and buybacks with 68 consecutive years of dividend increases qualifying it as a Dividend King. Supply chain digitization using AI-powered demand forecasting reduced inventory costs by 400 million dollars while improving on-shelf availability at major retail partners including Walmart and Amazon.
+
+Document 15 - Bank of America (BAC):
+Bank of America reported net income of 7.5 billion dollars in Q3 2025 with consumer banking contributing 3.6 billion driven by digital engagement with 47 million active mobile users and 4600 financial center locations. Net interest income of 14.8 billion benefited from the rate environment though deposit costs increased as customers shifted savings into higher-yielding certificates of deposit and money market accounts. Wealth management through Merrill Lynch and the Private Bank generated 5.9 billion in quarterly revenue managing 4.2 trillion dollars in client balances across advisory and brokerage accounts. The bank provisioned 1.5 billion for credit losses as consumer credit card delinquencies rose to 2.7 percent from pandemic-era lows amid moderating consumer spending power. CEO Brian Moynihan highlighted the AI-powered virtual assistant Erica which surpassed 2 billion client interactions since launch providing personalized financial insights.
+
+Document 16 - Johnson and Johnson (JNJ):
+Johnson and Johnson reported 2025 revenue of 88 billion dollars following the separation of its consumer health division into Kenvue, with operations now focused exclusively on pharmaceutical and medical device segments. The pharmaceutical segment generated 58 billion in revenue anchored by blockbuster drugs Darzalex for multiple myeloma, Stelara for autoimmune diseases, and Tremfya for psoriasis and Crohn disease. The MedTech division generated 30 billion from orthopedic implants, surgical robotics through the Ottava platform, and cardiovascular devices including electrophysiology catheters. The company resolved the majority of its talc-related litigation through a 8.9 billion settlement fund while maintaining its AAA credit rating, one of only two US corporations to hold that distinction. R&D investment of 15 billion dollars supported 50 assets in late-stage clinical development with emphasis on next-generation bispecific antibodies and cell therapy platforms.
+
+Document 17 - Meta Platforms Inc (META):
+Meta Platforms generated 164 billion dollars in 2025 revenue with the Family of Apps including Facebook, Instagram, WhatsApp, and Messenger reaching 3.3 billion daily active users worldwide. Advertising revenue grew 22 percent powered by AI-driven ad targeting improvements through the Advantage Plus automated campaign system that increased advertiser return on investment by 32 percent. Reality Labs division lost 16 billion dollars in 2025 as Quest headset sales plateaued and metaverse investments continued absorbing resources with uncertain long-term returns. The open-source Llama 4 large language model positioned Meta as a key AI infrastructure provider with enterprise adoption growing alongside competitive offerings from OpenAI and Google. CEO Mark Zuckerberg invested 40 billion in capital expenditure primarily in AI training infrastructure with plans to build 1 gigawatt data centers powered by nuclear energy.
+
+Document 18 - Chevron Corporation (CVX):
+Chevron reported 2025 net income of 21 billion dollars supported by upstream production of 3.1 million barrels of oil equivalent per day following the 53 billion dollar merger with Hess Corporation completed in early 2025. The Hess acquisition provided access to a 30 percent non-operated interest in the Guyana Stabroek block, securing decades of low-cost production growth alongside partner Exxon Mobil. Downstream refining and chemicals operations contributed 3.2 billion in earnings with US Gulf Coast facilities running at 95 percent utilization rates. The company increased its quarterly dividend to 1.71 per share marking 37 consecutive years of increases and supporting a 4.1 percent yield attractive to institutional income portfolios. Chevron invested 2 billion in lower-carbon technologies including hydrogen production, renewable natural gas, and carbon capture while defending traditional energy investments as essential for energy security.
+
+Document 19 - Mastercard Inc (MA):
+Mastercard reported 2025 net revenue of 28.2 billion dollars with gross dollar volume of 9.7 trillion processed across its worldwide payment network of 3.4 billion card credentials. Value-added services and solutions grew 19 percent to represent 38 percent of total revenue encompassing fraud prevention, data analytics, consulting, and open banking connectivity services. The company expanded its cryptocurrency capabilities with partnerships enabling stablecoin settlement and blockchain-based cross-border payment rails for institutional clients. Operating margins of 58 percent reflected the scalable technology platform model with incremental transaction processing costs near zero for each additional payment authorized. Mastercard and Visa together face regulatory pressure from the European Commission, Australian Competition Authority, and US Congress seeking to cap interchange fees and mandate network competition.
+
+Document 20 - Eli Lilly and Company (LLY):
+Eli Lilly achieved a market capitalization exceeding 900 billion dollars in 2025 driven by extraordinary demand for its GLP-1 receptor agonist portfolio including tirzepatide marketed as Mounjaro for diabetes and Zepbound for chronic weight management. Mounjaro and Zepbound generated combined revenue of 28 billion dollars in 2025 with supply constraints limiting full commercial potential as the company invested 9 billion in manufacturing expansion. The Alzheimer disease therapy donanemab received FDA approval generating 1.2 billion in first-year sales for patients with early symptomatic disease and confirmed amyloid plaque pathology. R&D expenditure of 11 billion dollars supported a pipeline of 53 molecules in clinical development including next-generation oral GLP-1 agonists and retatrutide, a triple-hormone receptor agonist. CEO David Ricks announced plans to build four new manufacturing facilities in the United States and Ireland to meet projected demand for incretin-based therapies through the end of the decade.
+"
+
+/echo === Financial/Company Rerank Comparison Script ===
+/echo Corpus: 20 five-sentence company/financial documents
+/echo Rerank Model A: ${rerank_model_a}
+/echo Rerank Model B: ${rerank_model_b}
+/echo Judge Model: ${judge_model}
+
+# =============================================================================
+# SECTION 3: SET DOCUMENT SOURCE FROM VARIABLE
+# =============================================================================
+
+/documents var=financial_corpus
+
+# =============================================================================
+# SECTION 4: RERANK WITH MODEL A - cohere_reranker
+# =============================================================================
+
+set cohere_q1 = "${output_dir}/cohere_q1_banking.txt"
+set cohere_q2 = "${output_dir}/cohere_q2_ai_cloud.txt"
+set cohere_q3 = "${output_dir}/cohere_q3_pharma.txt"
+set cohere_q4 = "${output_dir}/cohere_q4_energy.txt"
+set cohere_q5 = "${output_dir}/cohere_q5_payments.txt"
+
+/model ${rerank_model_a}
+/echo --- Running Cohere Rerank Queries ---
+
+# Query 1: Banking and financial services
+/rerank "commercial banking net interest income credit risk and deposits" top_n=5 split=paragraph items=1 return=summ
+/save ${cohere_q1}
+wait 1
+
+# Query 2: AI and cloud computing
+/rerank "artificial intelligence cloud computing data center infrastructure" top_n=5 split=paragraph items=1 return=summ
+/save ${cohere_q2}
+wait 1
+
+# Query 3: Pharmaceutical companies
+/rerank "pharmaceutical drug development clinical trials FDA approval pipeline" top_n=5 split=paragraph items=1 return=summ
+/save ${cohere_q3}
+wait 1
+
+# Query 4: Energy sector oil and gas
+/rerank "oil production refining fossil fuel energy exploration and drilling" top_n=5 split=paragraph items=1 return=summ
+/save ${cohere_q4}
+wait 1
+
+# Query 5: Payment networks and fintech
+/rerank "payment processing credit card transaction volume interchange fees" top_n=5 split=paragraph items=1 return=summ
+/save ${cohere_q5}
+wait 1
+
+# Compile all Cohere results into one file via filebanks
+/filebank1 ${cohere_q1}
+/filebank2 ${cohere_q2}
+/filebank3 ${cohere_q3}
+/filebank4 ${cohere_q4}
+/filebank5 ${cohere_q5}
+
+/model ${judge_model}
+/multiline
+Compile the following 5 rerank result tables into a single document. Output them exactly as shown with query headers:
+
+=== Query 1: Banking/Credit ===
+{filebank1}
+
+=== Query 2: AI/Cloud Computing ===
+{filebank2}
+
+=== Query 3: Pharma/Drug Pipeline ===
+{filebank3}
+
+=== Query 4: Oil/Energy ===
+{filebank4}
+
+=== Query 5: Payments/Fintech ===
+{filebank5}
+;;
+/multiline
+/save ${cohere_results}
+
+# =============================================================================
+# SECTION 5: RERANK WITH MODEL B - nvidia_reranker
+# =============================================================================
+
+set nvidia_q1 = "${output_dir}/nvidia_q1_banking.txt"
+set nvidia_q2 = "${output_dir}/nvidia_q2_ai_cloud.txt"
+set nvidia_q3 = "${output_dir}/nvidia_q3_pharma.txt"
+set nvidia_q4 = "${output_dir}/nvidia_q4_energy.txt"
+set nvidia_q5 = "${output_dir}/nvidia_q5_payments.txt"
+
+/model ${rerank_model_b}
+/echo --- Running NVIDIA Rerank Queries ---
+
+/rerank "commercial banking net interest income credit risk and deposits" top_n=5 split=paragraph items=1 return=summ
+/save ${nvidia_q1}
+wait 1
+
+/rerank "artificial intelligence cloud computing data center infrastructure" top_n=5 split=paragraph items=1 return=summ
+/save ${nvidia_q2}
+wait 1
+
+/rerank "pharmaceutical drug development clinical trials FDA approval pipeline" top_n=5 split=paragraph items=1 return=summ
+/save ${nvidia_q3}
+wait 1
+
+/rerank "oil production refining fossil fuel energy exploration and drilling" top_n=5 split=paragraph items=1 return=summ
+/save ${nvidia_q4}
+wait 1
+
+/rerank "payment processing credit card transaction volume interchange fees" top_n=5 split=paragraph items=1 return=summ
+/save ${nvidia_q5}
+wait 1
+
+# Compile all NVIDIA results into one file via filebanks
+/filebank1 ${nvidia_q1}
+/filebank2 ${nvidia_q2}
+/filebank3 ${nvidia_q3}
+/filebank4 ${nvidia_q4}
+/filebank5 ${nvidia_q5}
+
+/model ${judge_model}
+/multiline
+Compile the following 5 rerank result tables into a single document. Output them exactly as shown with query headers:
+
+=== Query 1: Banking/Credit ===
+{filebank1}
+
+=== Query 2: AI/Cloud Computing ===
+{filebank2}
+
+=== Query 3: Pharma/Drug Pipeline ===
+{filebank3}
+
+=== Query 4: Oil/Energy ===
+{filebank4}
+
+=== Query 5: Payments/Fintech ===
+{filebank5}
+;;
+/multiline
+/save ${nvidia_results}
+
+# =============================================================================
+# SECTION 6: LOAD COMPILED RESULTS AND JUDGE
+# =============================================================================
+
+/filebank1 ${cohere_results}
+/filebank2 ${nvidia_results}
+
+/model ${judge_model}
+/echo --- Running Mistral Judge Evaluation ---
+
+/multiline
+You are an expert evaluator of semantic search systems with deep financial analysis knowledge.
+Two reranking models scored the same 20 company/financial documents against 5 queries.
+
+Queries: 1) banking/credit 2) AI/cloud 3) pharma/drug pipeline 4) oil/energy 5) payments/fintech
+
+Ground Truth:
+Q1 Banking: Doc2 JPMorgan, Doc15 BankOfAmerica PRIMARY; Doc8 GoldmanSachs SECONDARY; Doc5 Berkshire TERTIARY
+Q2 AI/Cloud: Doc6 NVIDIA, Doc4 Microsoft PRIMARY; Doc11 Alphabet, Doc7 Amazon SECONDARY; Doc17 Meta TERTIARY
+Q3 Pharma: Doc12 Pfizer, Doc20 EliLilly PRIMARY; Doc16 JNJ SECONDARY; Doc9 UnitedHealth TERTIARY
+Q4 Energy: Doc10 ExxonMobil, Doc18 Chevron PRIMARY
+Q5 Payments: Doc13 Visa, Doc19 Mastercard PRIMARY
+
+=== MODEL A: Cohere Results (All 5 Queries) ===
+{filebank1}
+
+=== MODEL B: NVIDIA Results (All 5 Queries) ===
+{filebank2}
+
+Score each model per query on: Precision(1-10), Recall(1-10), Ordering(1-10), Score Spread(1-10), Domain Accuracy(1-10).
+Provide side-by-side tables, aggregate totals, final verdict, and recommendations for financial search applications.
+;;
+/multiline
+/save ${judge_report}
+
+# =============================================================================
+# SECTION 7: EXECUTIVE SUMMARY
+# =============================================================================
+
+/filebank3 ${judge_report}
+/clearfile
+/multiline
+Based on the judge evaluation below, provide a concise executive summary:
+
+{filebank3}
+
+Include: 1) Winner declaration 2) Aggregate scores 3) Best query type per model 4) One-paragraph recommendation for financial information retrieval
+;;
+/multiline
+/save ${final_verdict}
+
+/echo === Financial Comparison Complete ===
+/echo Results saved to ${output_dir}/

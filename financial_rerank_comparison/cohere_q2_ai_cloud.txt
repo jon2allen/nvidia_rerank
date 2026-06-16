@@ -1,0 +1,23 @@
+==========================================================================================
+ EASYRERANK RESULTS FOR QUERY: "artificial intelligence cloud computing data center infrastructure"
+ Backend: REMOTE | Model: cohere/rerank-v3.5 | Source: var=financial_corpus
+==========================================================================================
+ Rank |  Score | Source Reference & Snippet
+------+--------+----------------------------------------------------------------------------
+   1  | 0.4178 | Variable Index: 5
+      |        | "Document 6 - NVIDIA Corporation (NVDA): NVIDIA reported data center..."
+------+--------+----------------------------------------------------------------------------
+   2  | 0.3473 | Variable Index: 16
+      |        | "Document 17 - Meta Platforms Inc (META): Meta Platforms generated 1..."
+------+--------+----------------------------------------------------------------------------
+   3  | 0.3416 | Variable Index: 3
+      |        | "Document 4 - Microsoft Corporation (MSFT): Microsoft reported fisca..."
+------+--------+----------------------------------------------------------------------------
+   4  | 0.3073 | Variable Index: 6
+      |        | "Document 7 - Amazon.com Inc (AMZN): Amazon generated 638 billion do..."
+------+--------+----------------------------------------------------------------------------
+   5  | 0.1034 | Variable Index: 0
+      |        | "Document 1 - Apple Inc (AAPL): Apple Inc reported Q4 2025 revenue o..."
+==========================================================================================
+Total results: 5
+==========================================================================================

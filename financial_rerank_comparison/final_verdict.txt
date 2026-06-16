@@ -1,0 +1,14 @@
+### **Executive Summary: Reranking Model Evaluation for Financial Information Retrieval**
+
+**Winner:** **Model B (NVIDIA llama-nemotron-rerank-vl-1b-v2)** narrowly outperforms **Model A (Cohere rerank-v3.5)** with aggregate scores of **184 vs. 180**, excelling in **ordering (82% vs. 60%)** and **domain accuracy (84% vs. 68%)**.
+
+**Aggregate Performance:**
+- **Model A** leads in **score spread (84%)** and **recall (92%)**, particularly for **banking/credit queries** (e.g., perfect recall for JPMorgan, BAC, GS).
+- **Model B** dominates in **ordering** (e.g., correct Visa > Mastercard prioritization) and **domain relevance**, especially for **AI/cloud computing** and **payments/fintech**.
+
+**Best Query Types:**
+- **Model A:** Banking/credit (high recall, clear score separation).
+- **Model B:** Payments/fintech and AI/cloud (superior ordering, domain accuracy).
+
+**Recommendation for Financial Information Retrieval:**
+For **high-stakes financial applications**, **Model B** is the preferred choice due to its **superior ranking and domain alignment**, though its **low score spread** may require normalization or thresholding. **Model A** is better suited for **broad recall** (e.g., initial retrieval) or **banking-specific use cases**, where its **clear score separation** aids filtering. A **hybrid approach**—using Model A for retrieval and Model B for re-ranking—can leverage both models’ strengths. **Fine-tuning on financial corpora** and **metadata filtering** (e.g., sector tags) are recommended to further improve precision and reduce irrelevant results. Monitor false positives/negatives to iteratively refine performance.

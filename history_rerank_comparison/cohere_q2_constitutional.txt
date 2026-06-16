@@ -1,0 +1,23 @@
+==========================================================================================
+ EASYRERANK RESULTS FOR QUERY: "development of constitutional law and democratic governance"
+ Backend: REMOTE | Model: cohere/rerank-v3.5 | Source: var=history_corpus
+==========================================================================================
+ Rank |  Score | Source Reference & Snippet
+------+--------+----------------------------------------------------------------------------
+   1  | 0.6340 | Variable Index: 1
+      |        | "Document 2 - The Magna Carta (1215): King John of England sealed th..."
+------+--------+----------------------------------------------------------------------------
+   2  | 0.1512 | Variable Index: 7
+      |        | "Document 8 - The American Revolution (1775-1783): Tensions between ..."
+------+--------+----------------------------------------------------------------------------
+   3  | 0.1327 | Variable Index: 12
+      |        | "Document 13 - The American Civil War (1861-1865): The American Civi..."
+------+--------+----------------------------------------------------------------------------
+   4  | 0.1323 | Variable Index: 0
+      |        | "Document 1 - The Fall of Rome (476 AD): The Western Roman Empire of..."
+------+--------+----------------------------------------------------------------------------
+   5  | 0.1051 | Variable Index: 8
+      |        | "Document 9 - The French Revolution (1789-1799): The storming of the..."
+==========================================================================================
+Total results: 5
+==========================================================================================

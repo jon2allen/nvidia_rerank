@@ -1,0 +1,23 @@
+==========================================================================================
+ EASYRERANK RESULTS FOR QUERY: "commercial banking net interest income credit risk and deposits"
+ Backend: REMOTE | Model: cohere/rerank-v3.5 | Source: var=financial_corpus
+==========================================================================================
+ Rank |  Score | Source Reference & Snippet
+------+--------+----------------------------------------------------------------------------
+   1  | 0.6304 | Variable Index: 1
+      |        | "Document 2 - JPMorgan Chase (JPM): JPMorgan Chase reported net inco..."
+------+--------+----------------------------------------------------------------------------
+   2  | 0.3897 | Variable Index: 14
+      |        | "Document 15 - Bank of America (BAC): Bank of America reported net i..."
+------+--------+----------------------------------------------------------------------------
+   3  | 0.0627 | Variable Index: 7
+      |        | "Document 8 - Goldman Sachs Group (GS): Goldman Sachs reported net r..."
+------+--------+----------------------------------------------------------------------------
+   4  | 0.0213 | Variable Index: 18
+      |        | "Document 19 - Mastercard Inc (MA): Mastercard reported 2025 net rev..."
+------+--------+----------------------------------------------------------------------------
+   5  | 0.0208 | Variable Index: 12
+      |        | "Document 13 - Visa Inc (V): Visa processed 16.3 trillion dollars in..."
+==========================================================================================
+Total results: 5
+==========================================================================================

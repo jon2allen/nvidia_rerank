@@ -1,0 +1,130 @@
+Here is the compiled document with all five rerank result tables, presented exactly as shown with their query headers:
+
+---
+
+=== Query 1: Empires/Collapse ===
+==========================================================================================
+ EASYRERANK RESULTS FOR QUERY: "fall of empires and collapse of civilizations in antiquity"
+ Backend: REMOTE | Model: nvidia/llama-nemotron-rerank-vl-1b-v2:free | Source: var=history_corpus
+==========================================================================================
+ Rank | Score | Source Reference & Snippet
+------+--------+----------------------------------------------------------------------------
+ 1 | 0.0050 | Variable Index: 0
+ | | "Document 1 - The Fall of Rome (476 AD): The Western Roman Empire of..."
+------+--------+----------------------------------------------------------------------------
+ 2 | 0.0011 | Variable Index: 5
+ | | "Document 6 - The Spanish Conquest of the Aztec Empire (1519-1521): ..."
+------+--------+----------------------------------------------------------------------------
+ 3 | 0.0006 | Variable Index: 2
+ | | "Document 3 - The Black Death (1347-1351): The Black Death arrived i..."
+------+--------+----------------------------------------------------------------------------
+ 4 | 0.0005 | Variable Index: 17
+ | | "Document 18 - World War II (1939-1945): Nazi Germany's invasion of ..."
+------+--------+----------------------------------------------------------------------------
+ 5 | 0.0005 | Variable Index: 3
+ | | "Document 4 - The Renaissance (14th-17th Century): The Renaissance b..."
+==========================================================================================
+Total results: 5
+==========================================================================================
+
+=== Query 2: Constitutional Law ===
+==========================================================================================
+ EASYRERANK RESULTS FOR QUERY: "development of constitutional law and democratic governance"
+ Backend: REMOTE | Model: nvidia/llama-nemotron-rerank-vl-1b-v2:free | Source: var=history_corpus
+==========================================================================================
+ Rank | Score | Source Reference & Snippet
+------+--------+----------------------------------------------------------------------------
+ 1 | 0.0490 | Variable Index: 1
+ | | "Document 2 - The Magna Carta (1215): King John of England sealed th..."
+------+--------+----------------------------------------------------------------------------
+ 2 | 0.0020 | Variable Index: 8
+ | | "Document 9 - The French Revolution (1789-1799): The storming of the..."
+------+--------+----------------------------------------------------------------------------
+ 3 | 0.0011 | Variable Index: 7
+ | | "Document 8 - The American Revolution (1775-1783): Tensions between ..."
+------+--------+----------------------------------------------------------------------------
+ 4 | 0.0010 | Variable Index: 19
+ | | "Document 20 - The Civil Rights Movement (1954-1968): The United Sta..."
+------+--------+----------------------------------------------------------------------------
+ 5 | 0.0008 | Variable Index: 3
+ | | "Document 4 - The Renaissance (14th-17th Century): The Renaissance b..."
+==========================================================================================
+Total results: 5
+==========================================================================================
+
+=== Query 3: Pandemic/Disease ===
+==========================================================================================
+ EASYRERANK RESULTS FOR QUERY: "pandemic disease impact on population and society"
+ Backend: REMOTE | Model: nvidia/llama-nemotron-rerank-vl-1b-v2:free | Source: var=history_corpus
+==========================================================================================
+ Rank | Score | Source Reference & Snippet
+------+--------+----------------------------------------------------------------------------
+ 1 | 0.0242 | Variable Index: 2
+ | | "Document 3 - The Black Death (1347-1351): The Black Death arrived i..."
+------+--------+----------------------------------------------------------------------------
+ 2 | 0.0014 | Variable Index: 5
+ | | "Document 6 - The Spanish Conquest of the Aztec Empire (1519-1521): ..."
+------+--------+----------------------------------------------------------------------------
+ 3 | 0.0008 | Variable Index: 8
+ | | "Document 9 - The French Revolution (1789-1799): The storming of the..."
+------+--------+----------------------------------------------------------------------------
+ 4 | 0.0007 | Variable Index: 16
+ | | "Document 17 - The Great Depression (1929-1939): The stock market cr..."
+------+--------+----------------------------------------------------------------------------
+ 5 | 0.0007 | Variable Index: 9
+ | | "Document 10 - The Industrial Revolution (1760-1840): The Industrial..."
+==========================================================================================
+Total results: 5
+==========================================================================================
+
+=== Query 4: Military Battles/Wars ===
+==========================================================================================
+ EASYRERANK RESULTS FOR QUERY: "major military battles and wars that changed world history"
+ Backend: REMOTE | Model: nvidia/llama-nemotron-rerank-vl-1b-v2:free | Source: var=history_corpus
+==========================================================================================
+ Rank | Score | Source Reference & Snippet
+------+--------+----------------------------------------------------------------------------
+ 1 | 0.0050 | Variable Index: 17
+ | | "Document 18 - World War II (1939-1945): Nazi Germany's invasion of ..."
+------+--------+----------------------------------------------------------------------------
+ 2 | 0.0028 | Variable Index: 14
+ | | "Document 15 - World War I (1914-1918): The assassination of Archduk..."
+------+--------+----------------------------------------------------------------------------
+ 3 | 0.0026 | Variable Index: 12
+ | | "Document 13 - The American Civil War (1861-1865): The American Civi..."
+------+--------+----------------------------------------------------------------------------
+ 4 | 0.0022 | Variable Index: 18
+ | | "Document 19 - The Cold War (1947-1991): The Cold War divided the wo..."
+------+--------+----------------------------------------------------------------------------
+ 5 | 0.0018 | Variable Index: 7
+ | | "Document 8 - The American Revolution (1775-1783): Tensions between ..."
+==========================================================================================
+Total results: 5
+==========================================================================================
+
+=== Query 5: Civil Rights/Abolition ===
+==========================================================================================
+ EASYRERANK RESULTS FOR QUERY: "civil rights movements and abolition of slavery"
+ Backend: REMOTE | Model: nvidia/llama-nemotron-rerank-vl-1b-v2:free | Source: var=history_corpus
+==========================================================================================
+ Rank | Score | Source Reference & Snippet
+------+--------+----------------------------------------------------------------------------
+ 1 | 0.0061 | Variable Index: 10
+ | | "Document 11 - The Abolition of the Transatlantic Slave Trade (1807)..."
+------+--------+----------------------------------------------------------------------------
+ 2 | 0.0050 | Variable Index: 19
+ | | "Document 20 - The Civil Rights Movement (1954-1968): The United Sta..."
+------+--------+----------------------------------------------------------------------------
+ 3 | 0.0011 | Variable Index: 12
+ | | "Document 13 - The American Civil War (1861-1865): The American Civi..."
+------+--------+----------------------------------------------------------------------------
+ 4 | 0.0008 | Variable Index: 9
+ | | "Document 10 - The Industrial Revolution (1760-1840): The Industrial..."
+------+--------+----------------------------------------------------------------------------
+ 5 | 0.0008 | Variable Index: 8
+ | | "Document 9 - The French Revolution (1789-1799): The storming of the..."
+==========================================================================================
+Total results: 5
+==========================================================================================
+
+---

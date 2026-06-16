@@ -1,0 +1,23 @@
+==========================================================================================
+ EASYRERANK RESULTS FOR QUERY: "commercial banking net interest income credit risk and deposits"
+ Backend: REMOTE | Model: nvidia/llama-nemotron-rerank-vl-1b-v2:free | Source: var=financial_corpus
+==========================================================================================
+ Rank |  Score | Source Reference & Snippet
+------+--------+----------------------------------------------------------------------------
+   1  | 0.0015 | Variable Index: 1
+      |        | "Document 2 - JPMorgan Chase (JPM): JPMorgan Chase reported net inco..."
+------+--------+----------------------------------------------------------------------------
+   2  | 0.0011 | Variable Index: 14
+      |        | "Document 15 - Bank of America (BAC): Bank of America reported net i..."
+------+--------+----------------------------------------------------------------------------
+   3  | 0.0003 | Variable Index: 7
+      |        | "Document 8 - Goldman Sachs Group (GS): Goldman Sachs reported net r..."
+------+--------+----------------------------------------------------------------------------
+   4  | 0.0002 | Variable Index: 15
+      |        | "Document 16 - Johnson and Johnson (JNJ): Johnson and Johnson report..."
+------+--------+----------------------------------------------------------------------------
+   5  | 0.0002 | Variable Index: 4
+      |        | "Document 5 - Berkshire Hathaway (BRK): Berkshire Hathaway reported ..."
+==========================================================================================
+Total results: 5
+==========================================================================================

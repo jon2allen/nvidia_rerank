@@ -1,0 +1,130 @@
+Here is the compiled document with all 5 rerank result tables, formatted exactly as shown:
+
+---
+
+=== Query 1: Cardiovascular Medications ===
+==========================================================================================
+ EASYRERANK RESULTS FOR QUERY: "cardiovascular medications for heart disease and blood pressure"
+ Backend: REMOTE | Model: nvidia/llama-nemotron-rerank-vl-1b-v2:free | Source: var=medical_corpus
+==========================================================================================
+ Rank | Score | Source Reference & Snippet
+------+--------+----------------------------------------------------------------------------
+ 1 | 0.0570 | Variable Index: 13
+ | | "Document 14 - Amlodipine (Hypertension and Angina): Amlodipine is a..."
+------+--------+----------------------------------------------------------------------------
+ 2 | 0.0277 | Variable Index: 1
+ | | "Document 2 - Lisinopril (Hypertension): Lisinopril is an angiotensi..."
+------+--------+----------------------------------------------------------------------------
+ 3 | 0.0129 | Variable Index: 3
+ | | "Document 4 - Atorvastatin (Hyperlipidemia): Atorvastatin calcium is..."
+------+--------+----------------------------------------------------------------------------
+ 4 | 0.0032 | Variable Index: 10
+ | | "Document 11 - Clopidogrel (Antiplatelet Therapy): Clopidogrel is a ..."
+------+--------+----------------------------------------------------------------------------
+ 5 | 0.0028 | Variable Index: 7
+ | | "Document 8 - Warfarin (Anticoagulation): Warfarin sodium is a vitam..."
+==========================================================================================
+Total results: 5
+==========================================================================================
+
+=== Query 2: Antibiotics ===
+==========================================================================================
+ EASYRERANK RESULTS FOR QUERY: "antibiotic treatment for bacterial infections and resistance"
+ Backend: REMOTE | Model: nvidia/llama-nemotron-rerank-vl-1b-v2:free | Source: var=medical_corpus
+==========================================================================================
+ Rank | Score | Source Reference & Snippet
+------+--------+----------------------------------------------------------------------------
+ 1 | 0.0657 | Variable Index: 2
+ | | "Document 3 - Amoxicillin (Bacterial Infections): Amoxicillin is a b..."
+------+--------+----------------------------------------------------------------------------
+ 2 | 0.0628 | Variable Index: 14
+ | | "Document 15 - Azithromycin (Bacterial Infections): Azithromycin is ..."
+------+--------+----------------------------------------------------------------------------
+ 3 | 0.0009 | Variable Index: 4
+ | | "Document 5 - Omeprazole (Gastric Acid Disorders): Omeprazole is a p..."
+------+--------+----------------------------------------------------------------------------
+ 4 | 0.0007 | Variable Index: 19
+ | | "Document 20 - CRISPR Gene Therapy (Genetic Medicine): CRISPR-Cas9 g..."
+------+--------+----------------------------------------------------------------------------
+ 5 | 0.0006 | Variable Index: 11
+ | | "Document 12 - Prednisone (Inflammatory Conditions): Prednisone is a..."
+==========================================================================================
+Total results: 5
+==========================================================================================
+
+=== Query 3: Diabetes Drugs ===
+==========================================================================================
+ EASYRERANK RESULTS FOR QUERY: "insulin and oral medications for diabetes blood sugar control"
+ Backend: REMOTE | Model: nvidia/llama-nemotron-rerank-vl-1b-v2:free | Source: var=medical_corpus
+==========================================================================================
+ Rank | Score | Source Reference & Snippet
+------+--------+----------------------------------------------------------------------------
+ 1 | 0.0168 | Variable Index: 6
+ | | "Document 7 - Insulin Glargine (Diabetes): Insulin glargine is a lon..."
+------+--------+----------------------------------------------------------------------------
+ 2 | 0.0155 | Variable Index: 0
+ | | "Document 1 - Metformin (Type 2 Diabetes): Metformin hydrochloride i..."
+------+--------+----------------------------------------------------------------------------
+ 3 | 0.0022 | Variable Index: 18
+ | | "Document 19 - GLP-1 Receptor Agonists (Diabetes and Obesity): GLP-1..."
+------+--------+----------------------------------------------------------------------------
+ 4 | 0.0007 | Variable Index: 3
+ | | "Document 4 - Atorvastatin (Hyperlipidemia): Atorvastatin calcium is..."
+------+--------+----------------------------------------------------------------------------
+ 5 | 0.0006 | Variable Index: 13
+ | | "Document 14 - Amlodipine (Hypertension and Angina): Amlodipine is a..."
+==========================================================================================
+Total results: 5
+==========================================================================================
+
+=== Query 4: Adverse Reactions/Toxicity ===
+==========================================================================================
+ EASYRERANK RESULTS FOR QUERY: "serious adverse drug reactions hepatotoxicity and overdose"
+ Backend: REMOTE | Model: nvidia/llama-nemotron-rerank-vl-1b-v2:free | Source: var=medical_corpus
+==========================================================================================
+ Rank | Score | Source Reference & Snippet
+------+--------+----------------------------------------------------------------------------
+ 1 | 0.0100 | Variable Index: 15
+ | | "Document 16 - Hydrocodone-Acetaminophen (Pain Management): Hydrocod..."
+------+--------+----------------------------------------------------------------------------
+ 2 | 0.0039 | Variable Index: 3
+ | | "Document 4 - Atorvastatin (Hyperlipidemia): Atorvastatin calcium is..."
+------+--------+----------------------------------------------------------------------------
+ 3 | 0.0036 | Variable Index: 17
+ | | "Document 18 - Methotrexate (Autoimmune Disease and Cancer): Methotr..."
+------+--------+----------------------------------------------------------------------------
+ 4 | 0.0013 | Variable Index: 4
+ | | "Document 5 - Omeprazole (Gastric Acid Disorders): Omeprazole is a p..."
+------+--------+----------------------------------------------------------------------------
+ 5 | 0.0013 | Variable Index: 1
+ | | "Document 2 - Lisinopril (Hypertension): Lisinopril is an angiotensi..."
+==========================================================================================
+Total results: 5
+==========================================================================================
+
+=== Query 5: Immunotherapy/Gene Therapy ===
+==========================================================================================
+ EASYRERANK RESULTS FOR QUERY: "immunotherapy gene therapy and biologic drugs for cancer"
+ Backend: REMOTE | Model: nvidia/llama-nemotron-rerank-vl-1b-v2:free | Source: var=medical_corpus
+==========================================================================================
+ Rank | Score | Source Reference & Snippet
+------+--------+----------------------------------------------------------------------------
+ 1 | 0.1229 | Variable Index: 16
+ | | "Document 17 - Monoclonal Antibody Therapy (Immunotherapy): Monoclon..."
+------+--------+----------------------------------------------------------------------------
+ 2 | 0.0016 | Variable Index: 19
+ | | "Document 20 - CRISPR Gene Therapy (Genetic Medicine): CRISPR-Cas9 g..."
+------+--------+----------------------------------------------------------------------------
+ 3 | 0.0010 | Variable Index: 17
+ | | "Document 18 - Methotrexate (Autoimmune Disease and Cancer): Methotr..."
+------+--------+----------------------------------------------------------------------------
+ 4 | 0.0005 | Variable Index: 11
+ | | "Document 12 - Prednisone (Inflammatory Conditions): Prednisone is a..."
+------+--------+----------------------------------------------------------------------------
+ 5 | 0.0003 | Variable Index: 6
+ | | "Document 7 - Insulin Glargine (Diabetes): Insulin glargine is a lon..."
+==========================================================================================
+Total results: 5
+==========================================================================================
+
+---

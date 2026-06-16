@@ -1,0 +1,23 @@
+==========================================================================================
+ EASYRERANK RESULTS FOR QUERY: "fall of empires and collapse of civilizations in antiquity"
+ Backend: REMOTE | Model: nvidia/llama-nemotron-rerank-vl-1b-v2:free | Source: var=history_corpus
+==========================================================================================
+ Rank |  Score | Source Reference & Snippet
+------+--------+----------------------------------------------------------------------------
+   1  | 0.0050 | Variable Index: 0
+      |        | "Document 1 - The Fall of Rome (476 AD): The Western Roman Empire of..."
+------+--------+----------------------------------------------------------------------------
+   2  | 0.0011 | Variable Index: 5
+      |        | "Document 6 - The Spanish Conquest of the Aztec Empire (1519-1521): ..."
+------+--------+----------------------------------------------------------------------------
+   3  | 0.0006 | Variable Index: 2
+      |        | "Document 3 - The Black Death (1347-1351): The Black Death arrived i..."
+------+--------+----------------------------------------------------------------------------
+   4  | 0.0005 | Variable Index: 17
+      |        | "Document 18 - World War II (1939-1945): Nazi Germany's invasion of ..."
+------+--------+----------------------------------------------------------------------------
+   5  | 0.0005 | Variable Index: 3
+      |        | "Document 4 - The Renaissance (14th-17th Century): The Renaissance b..."
+==========================================================================================
+Total results: 5
+==========================================================================================

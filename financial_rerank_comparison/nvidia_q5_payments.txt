@@ -1,0 +1,23 @@
+==========================================================================================
+ EASYRERANK RESULTS FOR QUERY: "payment processing credit card transaction volume interchange fees"
+ Backend: REMOTE | Model: nvidia/llama-nemotron-rerank-vl-1b-v2:free | Source: var=financial_corpus
+==========================================================================================
+ Rank |  Score | Source Reference & Snippet
+------+--------+----------------------------------------------------------------------------
+   1  | 0.0063 | Variable Index: 12
+      |        | "Document 13 - Visa Inc (V): Visa processed 16.3 trillion dollars in..."
+------+--------+----------------------------------------------------------------------------
+   2  | 0.0056 | Variable Index: 18
+      |        | "Document 19 - Mastercard Inc (MA): Mastercard reported 2025 net rev..."
+------+--------+----------------------------------------------------------------------------
+   3  | 0.0004 | Variable Index: 14
+      |        | "Document 15 - Bank of America (BAC): Bank of America reported net i..."
+------+--------+----------------------------------------------------------------------------
+   4  | 0.0004 | Variable Index: 1
+      |        | "Document 2 - JPMorgan Chase (JPM): JPMorgan Chase reported net inco..."
+------+--------+----------------------------------------------------------------------------
+   5  | 0.0003 | Variable Index: 13
+      |        | "Document 14 - Procter and Gamble Company (PG): Procter and Gamble r..."
+==========================================================================================
+Total results: 5
+==========================================================================================

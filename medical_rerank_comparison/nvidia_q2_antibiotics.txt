@@ -1,0 +1,23 @@
+==========================================================================================
+ EASYRERANK RESULTS FOR QUERY: "antibiotic treatment for bacterial infections and resistance"
+ Backend: REMOTE | Model: nvidia/llama-nemotron-rerank-vl-1b-v2:free | Source: var=medical_corpus
+==========================================================================================
+ Rank |  Score | Source Reference & Snippet
+------+--------+----------------------------------------------------------------------------
+   1  | 0.0657 | Variable Index: 2
+      |        | "Document 3 - Amoxicillin (Bacterial Infections): Amoxicillin is a b..."
+------+--------+----------------------------------------------------------------------------
+   2  | 0.0628 | Variable Index: 14
+      |        | "Document 15 - Azithromycin (Bacterial Infections): Azithromycin is ..."
+------+--------+----------------------------------------------------------------------------
+   3  | 0.0009 | Variable Index: 4
+      |        | "Document 5 - Omeprazole (Gastric Acid Disorders): Omeprazole is a p..."
+------+--------+----------------------------------------------------------------------------
+   4  | 0.0007 | Variable Index: 19
+      |        | "Document 20 - CRISPR Gene Therapy (Genetic Medicine): CRISPR-Cas9 g..."
+------+--------+----------------------------------------------------------------------------
+   5  | 0.0006 | Variable Index: 11
+      |        | "Document 12 - Prednisone (Inflammatory Conditions): Prednisone is a..."
+==========================================================================================
+Total results: 5
+==========================================================================================
