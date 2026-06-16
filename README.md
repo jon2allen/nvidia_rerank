@@ -26,13 +26,39 @@ Each script:
 
 To execute these evaluation scripts, you need the **chatybot** interpreter. 
 
-1. Clone and install [chatybot](https://github.com/jon2allen/chatybot).
-2. Configure your API keys for the reranking models and the LLM judge in your environment/chatybot config.
-3. Run the scripts using the chatybot interpreter:
-   ```bash
-   # Example command to run a ChatDSL script
-   chatybot financial_rerank_comparison.chatdsl
-   ```
+### 1. Setup Chatybot
+Clone and set up [chatybot](https://github.com/jon2allen/chatybot):
+```bash
+git clone https://github.com/jon2allen/chatybot.git
+cd chatybot
+# Activate the virtual environment if running locally
+source .venv/bin/activate
+```
+
+### 2. Configure Models & API Keys
+Ensure your API keys for the reranking models (`nvidia_reranker`, `cohere_reranker`) and the evaluator LLM (`mistral_1`) are configured. You can edit the configs by running:
+```bash
+chatybot --config-edit
+```
+
+### 3. Launch Chatybot
+From this repository's directory, launch the `chatybot` interactive shell:
+```bash
+# If installed globally:
+chatybot
+
+# Or if executing via the local chatybot virtual environment:
+/path/to/chatybot/.venv/bin/chatybot
+```
+
+### 4. Run the Scripts
+Once the interactive shell is active, execute each script using the `/script` command:
+
+```text
+chat --> /script financial_rerank_comparison.chatdsl
+chat --> /script history_rerank_comparison.chatdsl
+chat --> /script medical_rerank_comparison.chatdsl
+```
 
 ## License
 
